@@ -1,0 +1,1238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex,nofollow" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta name="format-detection" content="telephone=yes" />
+<title>杭州 4 天亲子行程 · 12/25–12/28（两岁半男宝）</title>
+<style>
+  :root {
+    --hz-bg: #f8f7f4;
+    --hz-card: #ffffff;
+    --hz-ink: #1c1917;
+    --hz-muted: #6b655e;
+    --hz-line: #e7e4dd;
+    --hz-soft: #f2f0ea;
+    --hz-green: #1e5b4c;
+    --hz-green-bg: #eaf3f0;
+    --hz-blue: #23579e;
+    --hz-blue-bg: #edf3fb;
+    --hz-amber: #b8562b;
+    --hz-amber-bg: #fbf0eb;
+    --hz-purple: #5b3f8c;
+    --hz-purple-bg: #f3effa;
+    --hz-red: #b42318;
+    --hz-red-bg: #fef0ee;
+    --hz-r: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --hz-bg: #141413;
+      --hz-card: #1f1f1d;
+      --hz-ink: #f5f4f0;
+      --hz-muted: #a6a198;
+      --hz-line: #32312e;
+      --hz-soft: #272624;
+      --hz-green: #69c5aa;
+      --hz-green-bg: #182c26;
+      --hz-blue: #7ab0f5;
+      --hz-blue-bg: #1a2738;
+      --hz-amber: #f09c72;
+      --hz-amber-bg: #32211a;
+      --hz-purple: #b79de8;
+      --hz-purple-bg: #261f33;
+      --hz-red: #f8857d;
+      --hz-red-bg: #351d1c;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--hz-bg);
+    color: var(--hz-ink);
+    font-family: system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .shell {
+    width: 100%;
+    padding: 0 0 28px 0;
+  }
+  /* Hero */
+  .hero {
+    background: var(--hz-card);
+    border-bottom: 1px solid var(--hz-line);
+    padding: 18px 16px 14px;
+  }
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .hero-sub {
+    margin: 4px 0 0;
+    font-size: 12.5px;
+    color: var(--hz-muted);
+  }
+  .age-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--hz-green-bg);
+    color: var(--hz-green);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .chip {
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    background: var(--hz-soft);
+    color: var(--hz-ink);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .chip.hi {
+    background: var(--hz-blue-bg);
+    color: var(--hz-blue);
+  }
+  .wx-tip {
+    margin-top: 10px;
+    font-size: 11.5px;
+    color: var(--hz-muted);
+    background: var(--hz-soft);
+    padding: 7px 10px;
+    border-radius: 10px;
+  }
+
+  /* Nav Tabs */
+  .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--hz-bg);
+    border-bottom: 1px solid var(--hz-line);
+    padding: 10px 16px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-wrap::-webkit-scrollbar { display: none; }
+  .tab {
+    appearance: none;
+    border: 1px solid var(--hz-line);
+    background: var(--hz-card);
+    color: var(--hz-muted);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    font-family: inherit;
+    flex-shrink: 0;
+  }
+  .tab.active {
+    background: var(--hz-ink);
+    color: var(--hz-card);
+    border-color: var(--hz-ink);
+  }
+
+  /* Main body */
+  .body {
+    padding: 14px 16px 0;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 640px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+
+  /* Overview Day Cards */
+  .day-card {
+    appearance: none;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    color: inherit;
+    background: var(--hz-card);
+    border: 1px solid var(--hz-line);
+    border-radius: var(--hz-r);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .day-card:hover { border-color: var(--hz-blue); }
+  .dc-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .dc-date { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .dc-theme { font-size: 13.5px; font-weight: 700; }
+  .dc-line {
+    display: flex;
+    gap: 8px;
+    font-size: 12.5px;
+    align-items: baseline;
+  }
+  .dc-k {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--hz-muted);
+    min-width: 32px;
+    flex-shrink: 0;
+  }
+  .dc-go {
+    margin-top: auto;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--hz-blue);
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .b-green { background: var(--hz-green-bg); color: var(--hz-green); }
+  .b-blue { background: var(--hz-blue-bg); color: var(--hz-blue); }
+  .b-amber { background: var(--hz-amber-bg); color: var(--hz-amber); }
+  .b-purple { background: var(--hz-purple-bg); color: var(--hz-purple); }
+  .b-red { background: var(--hz-red-bg); color: var(--hz-red); }
+  .b-soft { background: var(--hz-soft); color: var(--hz-muted); }
+
+  /* Callout boxes */
+  .box {
+    border-radius: var(--hz-r);
+    padding: 16px;
+    border: 1px solid var(--hz-line);
+    background: var(--hz-card);
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .box.amber { background: var(--hz-amber-bg); border-color: transparent; }
+  .box.red { background: var(--hz-red-bg); border-color: transparent; }
+  .box.green { background: var(--hz-green-bg); border-color: transparent; }
+  .box-h {
+    font-weight: 800;
+    font-size: 13px;
+    margin: 0 0 6px;
+  }
+  .box ul { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
+
+  /* Mom schedule card */
+  .mom-bar {
+    margin-top: 10px;
+    background: var(--hz-card);
+    border: 1px solid var(--hz-line);
+    border-radius: var(--hz-r);
+    padding: 16px;
+  }
+  .mom-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+  @media (max-width: 600px) { .mom-grid { grid-template-columns: 1fr; } }
+  .mom-cell {
+    background: var(--hz-purple-bg);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+  }
+  .mom-cell strong { color: var(--hz-purple); display: block; margin-bottom: 2px; }
+
+  /* Day Banner */
+  .banner {
+    background: var(--hz-card);
+    border: 1px solid var(--hz-line);
+    border-radius: var(--hz-r);
+    padding: 16px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 12px;
+    align-items: center;
+  }
+  .banner-t { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .banner-s { font-size: 12.5px; color: var(--hz-muted); font-variant-numeric: tabular-nums; }
+
+  /* Pill Switch */
+  .switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin: 12px 0 10px;
+  }
+  .sw-lbl { font-size: 12.5px; font-weight: 700; color: var(--hz-muted); margin-right: 2px; }
+  .pill {
+    appearance: none;
+    border: 1px solid var(--hz-line);
+    background: var(--hz-card);
+    color: var(--hz-ink);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .pill.active {
+    background: var(--hz-blue);
+    border-color: var(--hz-blue);
+    color: #fff;
+  }
+
+  /* Timeline */
+  .tl { display: flex; flex-direction: column; gap: 10px; }
+  .item {
+    display: grid;
+    grid-template-columns: 62px minmax(0, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 500px) {
+    .item { grid-template-columns: 1fr; gap: 4px; }
+  }
+  .time {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--hz-muted);
+    font-variant-numeric: tabular-nums;
+    padding-top: 16px;
+  }
+  @media (max-width: 500px) { .time { padding: 4px 2px 0; } }
+  .card {
+    background: var(--hz-card);
+    border: 1px solid var(--hz-line);
+    border-radius: var(--hz-r);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .card.hi { border-color: var(--hz-blue); background: var(--hz-blue-bg); }
+  .card.rest { border-style: dashed; background: var(--hz-soft); }
+  .c-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+  }
+  .c-title { font-size: 15px; font-weight: 800; }
+  .c-meta { margin-left: auto; font-size: 12px; color: var(--hz-muted); font-variant-numeric: tabular-nums; }
+  .c-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--hz-soft);
+    color: var(--hz-muted);
+  }
+  .tag.age { background: var(--hz-green-bg); color: var(--hz-green); }
+  .c-desc { margin: 0; font-size: 13px; color: var(--hz-ink); }
+  .c-grow {
+    background: var(--hz-green-bg);
+    border-left: 3px solid var(--hz-green);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+  }
+  .c-grow strong { color: var(--hz-green); }
+  .c-warn {
+    background: var(--hz-red-bg);
+    border-left: 3px solid var(--hz-red);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--hz-line);
+    background: var(--hz-card);
+    color: var(--hz-ink);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn.nav {
+    background: var(--hz-blue);
+    border-color: var(--hz-blue);
+    color: #fff;
+  }
+  .btn.gzh {
+    background: var(--hz-green-bg);
+    border-color: transparent;
+    color: var(--hz-green);
+  }
+
+  /* Food Card */
+  .food-card {
+    background: var(--hz-card);
+    border: 1px solid var(--hz-line);
+    border-radius: var(--hz-r);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .fc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .fc-name { font-size: 15px; font-weight: 800; }
+  .fc-loc { font-size: 12px; color: var(--hz-muted); }
+  .dish-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .dish-lbl { font-size: 11px; font-weight: 700; color: var(--hz-muted); min-width: 44px; }
+  .dish {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--hz-soft);
+  }
+  .dish.kid { background: var(--hz-green-bg); color: var(--hz-green); font-weight: 600; }
+  .fc-note { margin: 0; font-size: 12px; color: var(--hz-muted); }
+
+  /* Checklist */
+  .prog {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--hz-card);
+    border: 1px solid var(--hz-line);
+    border-radius: var(--hz-r);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .prog-bar { flex: 1; height: 8px; border-radius: 999px; background: var(--hz-soft); overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: var(--hz-green); transition: width .2s; }
+  .prog-txt { font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .chk-card {
+    background: var(--hz-card);
+    border: 1px solid var(--hz-line);
+    border-radius: var(--hz-r);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .chk-h { font-size: 13.5px; font-weight: 800; }
+  .chk-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .chk-row input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--hz-green); flex-shrink: 0; }
+  .chk-row.done span { text-decoration: line-through; color: var(--hz-muted); }
+
+  /* Footer + Toast */
+  .foot {
+    margin: 18px 16px 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--hz-line);
+    font-size: 12px;
+    color: var(--hz-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%) translateY(16px);
+    background: var(--hz-ink);
+    color: var(--hz-card);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .18s, transform .18s;
+    z-index: 99;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>杭州 4 天亲子行程</h1>
+        <p class="hero-sub">2026 年 12 月 25–28 日 · 住拱墅区上塘路 333 号海外海</p>
+      </div>
+      <span class="age-pill">适合 2 岁半男宝</span>
+    </div>
+    <div class="hero-chips">
+      <span class="chip">去程 12/25 07:00 青岛飞杭州</span>
+      <span class="chip hi">回程 12/28 17:00 SC4772 · 13:30 出发</span>
+      <span class="chip">12/27 晚老头儿油爆虾</span>
+      <span class="chip">同步：12/24 15:00</span>
+    </div>
+    <div class="wx-tip">
+      小提示：每个景点和餐厅都配了「高德导航」与「复制地址」。微信里打开时，点右上角 <strong>··· → 在浏览器打开</strong>，跳转导航最顺畅。
+    </div>
+  </header>
+
+  <nav class="nav-wrap" role="tablist">
+    <button class="tab active" data-tab="overview">总览</button>
+    <button class="tab" data-tab="fri">周五 12/25</button>
+    <button class="tab" data-tab="sat">周六 12/26</button>
+    <button class="tab" data-tab="sun">周日 12/27</button>
+    <button class="tab" data-tab="mon">周一 12/28</button>
+    <button class="tab" data-tab="food">美食清单</button>
+    <button class="tab" data-tab="gift">特产与特色</button>
+    <button class="tab" data-tab="check">预约与打包</button>
+  </nav>
+
+  <main class="body">
+    <!-- OVERVIEW -->
+    <section class="panel active" id="p-overview">
+      <div class="grid-2">
+        <button class="day-card" data-jump="fri">
+          <div class="dc-top"><span class="dc-date">周五 12/25</span><span class="badge b-purple">白天三人 → 晚爸单飞</span></div>
+          <div class="dc-theme">西湖轻启蒙 + 武林喷泉夜</div>
+          <div class="dc-line"><span class="dc-k">上午</span><span>07:00 飞杭州 · 酒店存行李</span></div>
+          <div class="dc-line"><span class="dc-k">中午</span><span>杭州酒家 → 湖滨二公园看船</span></div>
+          <div class="dc-line"><span class="dc-k">晚上</span><span>新周记 + 武林喷泉 19:30</span></div>
+          <span class="dc-go">看详细路线与导航 →</span>
+        </button>
+
+        <button class="day-card" data-jump="sat">
+          <div class="dc-top"><span class="dc-date">周六 12/26</span><span class="badge b-blue">爸爸带娃全天</span></div>
+          <div class="dc-theme">动手科学 + 顶配绘本 / 看大船</div>
+          <div class="dc-line"><span class="dc-k">上午</span><span>浙江省科技馆（1F–2F）</span></div>
+          <div class="dc-line"><span class="dc-k">午后</span><span>酒店午休 60–90 分钟</span></div>
+          <div class="dc-line"><span class="dc-k">下午</span><span>之江图书馆 / 运河博物馆</span></div>
+          <span class="dc-go">看详细路线与导航 →</span>
+        </button>
+
+        <button class="day-card" data-jump="sun">
+          <div class="dc-top"><span class="dc-date">周日 12/27</span><span class="badge b-purple">白天爸单飞 → 晚全家</span></div>
+          <div class="dc-theme">恐龙灰鲸 + 胜利河大餐</div>
+          <div class="dc-line"><span class="dc-k">上午</span><span>浙江自然博物院杭州馆</span></div>
+          <div class="dc-line"><span class="dc-k">下午</span><span>午睡 · 补去运河馆或之江馆</span></div>
+          <div class="dc-line"><span class="dc-k">18:15</span><span>老头儿油爆虾（步行 800m）</span></div>
+          <span class="dc-go">看详细路线与导航 →</span>
+        </button>
+
+        <button class="day-card" data-jump="mon">
+          <div class="dc-top"><span class="dc-date">周一 12/28</span><span class="badge b-green">三人 · 13:30 出发</span></div>
+          <div class="dc-theme">半日三选一 + 17:00 飞青岛</div>
+          <div class="dc-line"><span class="dc-k">A线</span><span>西溪湿地摇橹船（自然课）</span></div>
+          <div class="dc-line"><span class="dc-k">B线</span><span>动物园喂长颈鹿 + 花港喂鱼</span></div>
+          <div class="dc-line"><span class="dc-k">C线</span><span>桥西伞 / 刀剪剑馆（最近）</span></div>
+          <span class="dc-go">点开切换 A/B/C →</span>
+        </button>
+      </div>
+
+      <div class="mom-bar">
+        <div class="box-h">妈妈行程一览（方便两人对齐交接）</div>
+        <div class="mom-grid">
+          <div class="mom-cell"><strong>周五 12/25</strong>17:30 到海外海五楼海政厅<br/>18:00 晚宴开席</div>
+          <div class="mom-cell"><strong>周六 12/26</strong>08:00–09:00 签到 · 09–12 / 14–18 上课<br/>20:00–22:00 实操答疑</div>
+          <div class="mom-cell"><strong>周日 12/27</strong>09–12 / 14–18 上课<br/>12–14 可课间换手 · 18:00 会合吃大餐</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:0;">
+        <div class="box amber">
+          <div class="box-h">2 个必约（均未代约）</div>
+          <ul>
+            <li><strong>今天 12/24 约</strong>：浙江自然博物院杭州馆（12/27 周日上午一大一小）</li>
+            <li><strong>明天 12/25 约</strong>：浙江省科技馆（12/26 周六上午，<strong>娃也要占名额</strong>）</li>
+          </ul>
+          <div class="actions" style="margin-top:10px;">
+            <button class="btn gzh" data-copy="浙江自然博物院">复制「浙江自然博物院」</button>
+            <button class="btn gzh" data-copy="浙江省科技馆">复制「浙江省科技馆」</button>
+          </div>
+        </div>
+        <div class="box red">
+          <div class="box-h">3 个容易跑空的坑</div>
+          <ul>
+            <li><strong>杭州动物园目前无大熊猫</strong>（2026.2 起熊猫馆闭馆整改，长颈鹿/老虎/大象照常）</li>
+            <li><strong>南山路老海底世界已永久闭馆</strong>（迁至湘湖长乔极地海洋公园）</li>
+            <li><strong>周一闭馆</strong>：自然博物院、科技馆、运河馆、之江馆（伞/刀剪剑馆周一开）</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box green">
+        <div class="box-h">带回青岛 · 杭州特产速览</div>
+        <span style="font-size:12.5px;">老字号认准：<strong>西湖牌/卢正浩</strong>龙井、<strong>三家村</strong>藕粉、<strong>知味观</strong>鲜肉月饼与定胜糕、<strong>万隆</strong>真空酱鸭、<strong>王星记</strong>扇、<strong>张小泉</strong>剪刀（<strong>必须托运</strong>）、<strong>万事利</strong>丝绸。点顶部「特产与特色」看门店导航和避坑。</span>
+      </div>
+    </section>
+
+    <!-- FRIDAY -->
+    <section class="panel" id="p-fri">
+      <div class="banner">
+        <div class="banner-t">周五 12/25 · 西湖轻启蒙 + 武林喷泉夜 <span class="badge b-purple">白天三人 → 晚爸单飞</span></div>
+        <div class="banner-s">妈妈 17:30 五楼海政厅赴晚宴（18:00 开席）</div>
+      </div>
+      <div class="tl">
+        <div class="item"><div class="time">07:00</div><div class="card hi">
+          <div class="c-head"><span class="badge b-green">三人</span><span class="c-title">青岛飞杭州 · 海外海大酒店存行李</span><span class="c-meta">机场打车约 50 min</span></div>
+          <div class="c-tags"><span class="tag age">2岁半刚起早</span><span class="tag">备好热水与推车</span></div>
+          <p class="c-desc">上塘路 333 号，先问能否提前入住；不提前就存行李直接轻装出门。</p>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E6%9D%AD%E5%B7%9E%E6%B5%B7%E5%A4%96%E6%B5%B7%E5%A4%A7%E9%85%92%E5%BA%97&city=330100&callnative=0">高德导航 ↗</a>
+            <button class="btn" data-copy="杭州市拱墅区上塘路333号杭州海外海大酒店">复制地址</button>
+          </div>
+        </div></div>
+
+        <div class="item"><div class="time">11:30</div><div class="card">
+          <div class="c-head"><span class="badge b-amber">午饭</span><span class="c-title">杭州酒家（延安路总店）</span><span class="c-meta">车程 15–25 min</span></div>
+          <div class="c-tags"><span class="tag age">2岁半吃龙井虾仁</span><span class="tag">百年老字号</span></div>
+          <p class="c-desc">大人点笋壳鱼版西湖醋鱼（少刺不腥）、叫花鸡；儿子吃嫩弹龙井虾仁和点心，嘱咐少盐。</p>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E6%9D%AD%E5%B7%9E%E9%85%92%E5%AE%B6%E5%BB%B6%E5%AE%89%E8%B7%AF%E6%80%BB%E5%BA%97&city=330100&callnative=0">高德导航 ↗</a>
+            <button class="btn" data-copy="杭州酒家延安路总店">复制店名</button>
+          </div>
+        </div></div>
+
+        <div class="item"><div class="time">12:30</div><div class="card">
+          <div class="c-head"><span class="badge b-green">三人</span><span class="c-title">湖滨二公园（冷了进银泰 in77）</span><span class="c-meta">步行直达</span></div>
+          <div class="c-tags"><span class="tag age">推车全平</span><span class="tag">30–40 min 即撤</span></div>
+          <p class="c-desc">早上 5 点就起，不绕湖、不坐船；一人牵娃、一人推车，靠水不放手。</p>
+          <div class="c-grow"><strong>2 岁半怎么玩：</strong>找松鼠、数靠岸的大游船，“哪条船比我们的车还大？”</div>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E6%B9%96%E6%BB%A8%E4%BA%8C%E5%85%AC%E5%9B%AD&city=330100&callnative=0">高德导航 ↗</a>
+          </div>
+        </div></div>
+
+        <div class="item"><div class="time">14:00</div><div class="card rest">
+          <div class="c-head"><span class="badge b-soft">午休</span><span class="c-title">回酒店强制补觉 / 拉窗帘翻绘本</span><span class="c-meta">留足 2 小时</span></div>
+          <p class="c-desc">下午睡饱，晚上喷泉和周六全天爸爸带娃才顺。</p>
+        </div></div>
+
+        <div class="item"><div class="time">17:30</div><div class="card">
+          <div class="c-head"><span class="badge b-amber">爸单飞晚饭</span><span class="c-title">新周记（沈塘桥 / 湖墅南路一带）</span><span class="c-meta">车程约 10 min</span></div>
+          <div class="c-tags"><span class="tag age">2岁半绝杀菜多</span><span class="tag">本地家庭食堂</span></div>
+          <p class="c-desc">芝士焗南瓜、鳕鱼杨梅虾球、无骨宋嫂鱼羹、东坡肉瘦肉拌饭、石磨豆腐。</p>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E6%96%B0%E5%91%A8%E8%AE%B0%20%E6%B2%88%E5%A1%98%E6%A1%A5&city=330100&callnative=0">高德搜门店 ↗</a>
+          </div>
+        </div></div>
+
+        <div class="item"><div class="time">19:30</div><div class="card">
+          <div class="c-head"><span class="badge b-blue">爸单飞</span><span class="c-title">武林广场音乐喷泉</span><span class="c-meta">冬令 18:30 / 19:30 / 20:30</span></div>
+          <div class="c-tags"><span class="tag age">声光电感官启蒙</span><span class="tag">全平推车不挤</span></div>
+          <p class="c-desc">远比西湖喷泉人少安全，20 分钟看完直接回酒店洗澡睡觉（遇大风大雨可能停开）。</p>
+          <div class="c-grow"><strong>2 岁半怎么玩：</strong>跟着音乐节奏一起喊“水柱长高啦 / 藏起来啦 / 变颜色啦”。</div>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E6%AD%A6%E6%9E%97%E5%B9%BF%E5%9C%BA%E9%9F%B3%E4%B9%90%E5%96%B7%E6%B3%89&city=330100&callnative=0">高德导航 ↗</a>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- SATURDAY -->
+    <section class="panel" id="p-sat">
+      <div class="banner">
+        <div class="banner-t">周六 12/26 · 动手科学 + 顶配绘本 / 看大船 <span class="badge b-blue">爸爸带娃全天</span></div>
+        <div class="banner-s">妈妈 08:00 签到 · 09–12 / 14–18 上课 · 20–22 答疑</div>
+      </div>
+      <div class="tl">
+        <div class="item"><div class="time">09:00</div><div class="card hi">
+          <div class="c-head"><span class="badge b-blue">爸单飞</span><span class="c-title">浙江省科技馆（只盯 1F + 2F）</span><span class="c-meta">车程 5–10 min</span></div>
+          <div class="c-tags"><span class="tag age">2岁半动手因果</span><span class="tag">免费 · 电梯推车顺</span><span class="tag">周一二闭</span></div>
+          <p class="c-desc">1F 看宇宙、海底、气象台风、蛟龙号模型；2F 玩互动装置和机器人表演，3F 直接跳过。</p>
+          <div class="c-grow"><strong>2 岁半怎么玩：</strong>别讲物理原理，只问“你按一下，会发生什么？”让娃自己发现风、水、小球的因果。</div>
+          <div class="c-warn"><strong>明天 12/25 必约：</strong>周末需提前 1 天在公众号实名预约，<strong>孩子也要占名额</strong>。</div>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E6%B5%99%E6%B1%9F%E7%9C%81%E7%A7%91%E6%8A%80%E9%A6%86&city=330100&callnative=0">高德导航 ↗</a>
+            <button class="btn gzh" data-copy="浙江省科技馆">复制公众号名</button>
+          </div>
+        </div></div>
+
+        <div class="item"><div class="time">11:15</div><div class="card">
+          <div class="c-head"><span class="badge b-amber">午饭</span><span class="c-title">复兴面王（河东路）或 银泰 5 楼新白鹿</span><span class="c-meta">近处 5–10 min</span></div>
+          <div class="c-tags"><span class="tag age">有宝宝椅/软面</span></div>
+          <p class="c-desc">想吃老饕锅气面去复兴面王（片儿川说「面煮烂一点、少盐」）；省心坐宝宝椅去新白鹿。</p>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E5%A4%8D%E5%85%B4%E9%9D%A2%E7%8E%8B%20%E6%B2%B3%E4%B8%9C%E8%B7%AF&city=330100&callnative=0">导航复兴面王 ↗</a>
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E6%96%B0%E7%99%BD%E9%B9%BF%20%E8%A5%BF%E6%B9%96%E6%96%87%E5%8C%96%E5%B9%BF%E5%9C%BA&city=330100&callnative=0">导航新白鹿 ↗</a>
+          </div>
+        </div></div>
+
+        <div class="item"><div class="time">12:30</div><div class="card rest">
+          <div class="c-head"><span class="badge b-soft">午休</span><span class="c-title">回房睡午觉（12:00–14:00 可与妈妈换手）</span><span class="c-meta">60–90 min</span></div>
+          <p class="c-desc">睡醒再按电量选下面哪条。</p>
+        </div></div>
+      </div>
+
+      <div class="switch">
+        <span class="sw-lbl">下午二选一：</span>
+        <button class="pill active" data-sat="zjlib">顶配阅读 · 之江图书馆</button>
+        <button class="pill" data-sat="canal">近处看大船 · 运河博物馆</button>
+      </div>
+
+      <div class="tl" id="sat-zjlib">
+        <div class="item"><div class="time">14:30</div><div class="card">
+          <div class="c-head"><span class="badge b-blue">爸单飞</span><span class="c-title">浙江图书馆之江馆 + 文学馆 4F 儿童空间</span><span class="c-meta">车程 30–40 min</span></div>
+          <div class="c-tags"><span class="tag age">2岁半黄标绘本区</span><span class="tag">免费免约</span><span class="tag">17:00 闭 · 周一闭</span></div>
+          <p class="c-desc">直冲 2F 黄标幼儿区（脱鞋软垫 + 红色儿童巴士书架）；地下互通隔壁文学馆 4F 互动大屏。</p>
+          <div class="c-grow"><strong>2 岁半怎么玩：</strong>让他自己挑 3 本书放小桌上，“这页谁藏在树后面？”种下爱去图书馆的记忆。</div>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E6%B5%99%E6%B1%9F%E5%9B%BE%E4%B9%A6%E9%A6%86%E4%B9%8B%E6%B1%9F%E9%A6%86&city=330100&callnative=0">高德导航 ↗</a>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="tl hidden" id="sat-canal">
+        <div class="item"><div class="time">14:30</div><div class="card">
+          <div class="c-head"><span class="badge b-blue">爸单飞</span><span class="c-title">中国京杭大运河博物馆</span><span class="c-meta">车程 10–15 min</span></div>
+          <div class="c-tags"><span class="tag age">2岁半看大船模型</span><span class="tag">16:00 停入 · 周一闭</span></div>
+          <p class="c-desc">看船模和运河展厅，出馆沿平坦广场看真正装货的大船过桥洞。</p>
+          <div class="c-grow"><strong>2 岁半怎么玩：</strong>数数几艘货船钻过桥洞、看装满沙子的船是不是压得很低。</div>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E4%B8%AD%E5%9B%BD%E4%BA%AC%E6%9D%AD%E5%A4%A7%E8%BF%90%E6%B2%B3%E5%8D%9A%E7%89%A9%E9%A6%86&city=330100&callnative=0">高德导航 ↗</a>
+            <button class="btn gzh" data-copy="中国京杭大运河博物馆">复制公众号名</button>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="tl" style="margin-top:10px;">
+        <div class="item"><div class="time">17:30</div><div class="card">
+          <div class="c-head"><span class="badge b-amber">晚饭</span><span class="c-title">食为鲜酒家（湖墅南路）或 酒店二楼名人名家</span><span class="c-meta">近处省力</span></div>
+          <p class="c-desc">妈妈 20–22 点答疑，爸爸带娃吃清蒸鱼/蒸蛋/青菜，早点洗澡讲故事哄睡。</p>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E9%A3%9F%E4%B8%BA%E9%B2%9C%E9%85%92%E5%AE%B6%20%E6%B9%96%E5%A2%85%E5%8D%97%E8%B7%AF&city=330100&callnative=0">高德搜食为鲜 ↗</a>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- SUNDAY -->
+    <section class="panel" id="p-sun">
+      <div class="banner">
+        <div class="banner-t">周日 12/27 · 恐龙灰鲸 + 胜利河全家大餐 <span class="badge b-purple">白天爸单飞 → 18:00 会合</span></div>
+        <div class="banner-s">妈妈 09–12 / 14–18 上课 · 今晚续住海外海</div>
+      </div>
+      <div class="tl">
+        <div class="item"><div class="time">09:30</div><div class="card hi">
+          <div class="c-head"><span class="badge b-blue">爸单飞</span><span class="c-title">浙江自然博物院杭州馆（西湖文化广场 6 号）</span><span class="c-meta">车程 5–10 min</span></div>
+          <div class="c-tags"><span class="tag age">2岁半动物世界观</span><span class="tag">免费借童车</span><span class="tag">三楼母婴室</span><span class="tag">周一闭</span></div>
+          <p class="c-desc"><strong>从下往上逛</strong>：1F 生命长墙/灰鲸骨架 → 2F 马门溪龙/北极熊（怕大骨架绕开）→ 3F 珍稀动物生态。</p>
+          <div class="c-grow"><strong>2 岁半怎么玩：</strong>不念讲解牌！玩「比大小 + 学叫声」：“它的脖子比爸爸高吗？脚掌和咱家狗狗谁大？”</div>
+          <div class="c-warn"><strong>今天 12/24 必约：</strong>微信「浙江自然博物院」→ 自博服务 → <strong>杭州馆预约</strong>（别选成安吉馆！）。</div>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E6%B5%99%E6%B1%9F%E8%87%AA%E7%84%B6%E5%8D%9A%E7%89%A9%E9%99%A2%E6%9D%AD%E5%B7%9E%E9%A6%86&city=330100&callnative=0">高德导航 ↗</a>
+            <button class="btn gzh" data-copy="浙江自然博物院">复制公众号名</button>
+          </div>
+        </div></div>
+
+        <div class="item"><div class="time">11:15</div><div class="card">
+          <div class="c-head"><span class="badge b-amber">午饭</span><span class="c-title">银泰 5 楼 · 新白鹿（西湖文化广场）</span><span class="c-meta">步行 200m</span></div>
+          <div class="c-tags"><span class="tag age">宝宝椅齐</span></div>
+          <p class="c-desc">西湖牛肉羹、蒸水蛋、蛋黄豆腐、东坡肉瘦肉拌饭。</p>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E6%96%B0%E7%99%BD%E9%B9%BF%20%E8%A5%BF%E6%B9%96%E6%96%87%E5%8C%96%E5%B9%BF%E5%9C%BA&city=330100&callnative=0">高德导航 ↗</a>
+          </div>
+        </div></div>
+
+        <div class="item"><div class="time">12:30</div><div class="card rest">
+          <div class="c-head"><span class="badge b-soft">午休</span><span class="c-title">回酒店午睡 · 下午查漏补去运河馆 / 之江馆</span><span class="c-meta">周一全闭馆</span></div>
+          <p class="c-desc">周六没去的馆今天下午补上（16:00 停入馆）；娃累了就房里躺着，18:00 接妈妈下课。</p>
+        </div></div>
+
+        <div class="item"><div class="time">18:15</div><div class="card hi">
+          <div class="c-head"><span class="badge b-amber">全家已定</span><span class="c-title">老头儿油爆虾（胜利河美食街店）</span><span class="c-meta">步行 800m · 霞湾巷 272 号</span></div>
+          <div class="c-tags"><span class="tag age">有儿童椅</span><span class="tag">约 200–280 元/桌</span></div>
+          <p class="c-desc">大人必点油爆河虾、干炸带鱼、卤鸭；儿子吃腐皮青菜 + 米饭 + 问有无蒸蛋/牛肉羹。饭后看胜利河红灯笼 15 分钟。</p>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E8%80%81%E5%A4%B4%E5%84%BF%E6%B2%B9%E7%88%86%E8%99%BE%E8%83%9C%E5%88%A9%E6%B2%B3%E7%BE%8E%E9%A3%9F%E8%A1%97%E5%BA%97&city=330100&callnative=0">高德导航 ↗</a>
+            <a class="btn" href="tel:057188031919">拨打 0571-88031919</a>
+            <button class="btn" data-copy="霞湾巷272号老头儿油爆虾胜利河美食街店">复制地址</button>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- MONDAY -->
+    <section class="panel" id="p-mon">
+      <div class="banner">
+        <div class="banner-t">周一 12/28 · 三人半日收尾 + 回青岛 <span class="badge b-green">三人同游</span></div>
+        <div class="banner-s">SC4772 · 17:00 萧山 T3 → 18:40 青岛 · <strong>13:30 必出发</strong></div>
+      </div>
+
+      <div class="switch">
+        <span class="sw-lbl">选 1 条（全避开周一闭馆）：</span>
+        <button class="pill active" data-mon="A">A · 西溪摇橹船</button>
+        <button class="pill" data-mon="B">B · 动物园喂长颈鹿 + 花港</button>
+        <button class="pill" data-mon="C">C · 桥西伞/刀剪剑馆</button>
+      </div>
+
+      <div class="tl" id="mon-A">
+        <div class="item"><div class="time">08:45</div><div class="card">
+          <div class="c-head"><span class="badge b-green">三人</span><span class="c-title">退房存行李 → 西溪湿地周家村主入口</span><span class="c-meta">车程 25–35 min</span></div>
+          <div class="c-tags"><span class="tag age">1.2m 以下免门票</span><span class="tag">成人约 80 元</span></div>
+          <p class="c-desc">进门直奔周家村摇橹船码头（推车折叠放码头或船角），全程零机器声。</p>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E8%A5%BF%E6%BA%AA%E6%B9%BF%E5%9C%B0%E5%91%A8%E5%AE%B6%E6%9D%91&city=330100&callnative=0">高德导航 ↗</a>
+          </div>
+        </div></div>
+        <div class="item"><div class="time">09:30</div><div class="card">
+          <div class="c-head"><span class="badge b-green">三人</span><span class="c-title">全家包摇橹船（100 元/小时/船）</span><span class="c-meta">往秋雪庵 / 梅竹山庄</span></div>
+          <div class="c-tags"><span class="tag age">顶级自然感官课</span><span class="tag">裹厚防风帽</span></div>
+          <div class="c-grow"><strong>2 岁半怎么玩：</strong>指摇摆的芦苇、起飞的水鸟、听桨划水声和风声，不赶打卡。</div>
+        </div></div>
+        <div class="item"><div class="time">11:00</div><div class="card">
+          <div class="c-head"><span class="badge b-amber">午饭</span><span class="c-title">西溪天堂商业街</span><span class="c-meta">出园步行几分钟</span></div>
+          <div class="c-tags"><span class="tag age">干净母婴室 + 儿童椅</span></div>
+          <p class="c-desc">杭帮菜/面馆任选，12:15 打车回海外海取行李。</p>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E8%A5%BF%E6%BA%AA%E5%A4%A9%E5%A0%82%E5%95%86%E4%B8%9A%E8%A1%97&city=330100&callnative=0">高德导航 ↗</a>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="tl hidden" id="mon-B">
+        <div class="item"><div class="time">08:30</div><div class="card">
+          <div class="c-head"><span class="badge b-green">三人</span><span class="c-title">杭州动物园（北门进 → 南门出不回头）</span><span class="c-meta">车程 30–40 min</span></div>
+          <div class="c-tags"><span class="tag age">20 元/6岁下免</span><span class="tag">周一景区不堵</span></div>
+          <p class="c-desc">虎跑路 40 号：珍禽馆 → 猴山 → 猛兽山谷 → 大象 → <strong>长颈鹿馆</strong> → 南门出。</p>
+          <div class="c-grow"><strong>2 岁半怎么玩：</strong>买把树叶让娃亲手喂长颈鹿！比隔笼远看记忆深十倍。</div>
+          <div class="c-warn"><strong>注意：</strong>无大熊猫（熊猫馆已闭）；部分台阶三人正好搭手抬车；禁平衡车/滑板车。</div>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E6%9D%AD%E5%B7%9E%E5%8A%A8%E7%89%A9%E5%9B%AD%E5%8C%97%E9%97%A8&city=330100&callnative=0">导航北门 ↗</a>
+          </div>
+        </div></div>
+        <div class="item"><div class="time">10:45</div><div class="card">
+          <div class="c-head"><span class="badge b-green">三人</span><span class="c-title">花港观鱼（西/南门进，免费免约）</span><span class="c-meta">紧挨动物园南门</span></div>
+          <div class="c-tags"><span class="tag age">推车全平极顺</span><span class="tag">喂红锦鲤</span></div>
+          <p class="c-desc">直奔红鱼池买鱼食喂几千条红锦鲤；想坐西湖手摇船（150元/h）则需砍掉动物园。</p>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E8%8A%B1%E6%B8%AF%E8%A7%82%E9%B1%BC&city=330100&callnative=0">高德导航 ↗</a>
+          </div>
+        </div></div>
+        <div class="item"><div class="time">11:30</div><div class="card">
+          <div class="c-head"><span class="badge b-amber">午饭</span><span class="c-title">苏堤南口 / 南山路知味观或面馆</span><span class="c-meta">避开景区内小卖部</span></div>
+          <p class="c-desc">小笼包、小馄饨、软片儿川，12:30 打车回酒店取行李。</p>
+        </div></div>
+      </div>
+
+      <div class="tl hidden" id="mon-C">
+        <div class="item"><div class="time">09:00</div><div class="card">
+          <div class="c-head"><span class="badge b-green">三人</span><span class="c-title">中国伞 / 刀剪剑 / 扇博物馆（周一开馆）</span><span class="c-meta">车程 10–15 min</span></div>
+          <div class="c-tags"><span class="tag age">推车友好 · 最近</span><span class="tag">09:00–16:30</span><span class="tag">周二才闭</span></div>
+          <p class="c-desc">免费（查公号预约）。离酒店最近不折腾，看完运河平路数货船（别抬车上拱宸桥陡台阶）。</p>
+          <div class="c-grow"><strong>2 岁半怎么玩：</strong>看大油纸伞的颜色花纹，再走出门猜下一艘货船是什么颜色。</div>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E4%B8%AD%E5%9B%BD%E4%BC%9E%E5%8D%9A%E7%89%A9%E9%A6%86&city=330100&callnative=0">高德导航 ↗</a>
+            <button class="btn gzh" data-copy="杭州工艺美术博物馆">复制公众号名</button>
+          </div>
+        </div></div>
+        <div class="item"><div class="time">11:00</div><div class="card">
+          <div class="c-head"><span class="badge b-amber">午饭</span><span class="c-title">小河直街老桥头面馆（排队换运河上街）</span><span class="c-meta">近酒店</span></div>
+          <p class="c-desc">小河直街 1-6 号，店小人多直接换旁边运河上街购物中心吃清淡杭帮菜。</p>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E8%80%81%E6%A1%A5%E5%A4%B4%E9%9D%A2%E9%A6%86%20%E5%B0%8F%E6%B2%B3%E7%9B%B4%E8%A1%97&city=330100&callnative=0">导航老桥头 ↗</a>
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E8%BF%90%E6%B2%B3%E4%B8%8A%E8%A1%97%E8%B4%AD%E7%89%A9%E4%B8%AD%E5%BF%83&city=330100&callnative=0">导航运河上街 ↗</a>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="tl" style="margin-top:10px;">
+        <div class="item"><div class="time">13:30</div><div class="card hi">
+          <div class="c-head"><span class="badge b-red">硬节点</span><span class="c-title">回海外海拿齐行李 → 出发去萧山机场 T3</span><span class="c-meta">15:00 前到 · 17:00 起飞</span></div>
+          <p class="c-desc">安检前倒空水杯，过检后接热水；<strong>T3 母婴室在 B22 登机口旁</strong>。核对户口本原件和身份证。</p>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E6%9D%AD%E5%B7%9E%E8%90%A7%E5%B1%B1%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BAT3&city=330100&callnative=0">导航萧山 T3 ↗</a>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- FOOD -->
+    <section class="panel" id="p-food">
+      <div class="box amber" style="margin-top:0;">
+        <strong>点单暗号：</strong>杭帮菜部分偏甜偏油——点菜交代<strong>「给两岁半宝宝吃，少油少盐不放辣和胡椒粉」</strong>；点面必加一句<strong>「面煮烂一点」</strong>。
+      </div>
+      <div class="switch">
+        <span class="sw-lbl">筛选：</span>
+        <button class="pill active" data-food="all">全部</button>
+        <button class="pill" data-food="gongshu">拱墅近处</button>
+        <button class="pill" data-food="wulin">武林 / 湖滨</button>
+        <button class="pill" data-food="monline">周一沿线</button>
+      </div>
+      <div class="grid-2" id="food-grid">
+        <div class="food-card" data-area="gongshu">
+          <div class="fc-top"><div><div class="fc-name">老头儿油爆虾（胜利河店）</div><div class="fc-loc">霞湾巷 272 号 · 酒店步行 800m</div></div><span class="badge b-amber">周日晚已定</span></div>
+          <div class="dish-row"><span class="dish-lbl">大人</span><span class="dish">油爆河虾</span><span class="dish">干炸带鱼</span><span class="dish">卤鸭</span></div>
+          <div class="dish-row"><span class="dish-lbl">2岁半</span><span class="dish kid">腐皮青菜</span><span class="dish kid">米饭</span><span class="dish kid">问蒸蛋/牛肉羹</span></div>
+          <p class="fc-note">有儿童椅；未订位建议 17:30 先打电话问等位。</p>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E8%80%81%E5%A4%B4%E5%84%BF%E6%B2%B9%E7%88%86%E8%99%BE%E8%83%9C%E5%88%A9%E6%B2%B3%E7%BE%8E%E9%A3%9F%E8%A1%97%E5%BA%97&city=330100&callnative=0">高德导航 ↗</a>
+            <a class="btn" href="tel:057188031919">打电话</a>
+          </div>
+        </div>
+
+        <div class="food-card" data-area="gongshu">
+          <div class="fc-top"><div><div class="fc-name">新周记（沈塘桥 / 湖墅南路）</div><div class="fc-loc">车程约 10 min · 周五晚首推</div></div><span class="badge b-blue">本地食堂</span></div>
+          <div class="dish-row"><span class="dish-lbl">大人</span><span class="dish">豉油虾</span><span class="dish">糖醋里脊</span><span class="dish">红烧肉</span></div>
+          <div class="dish-row"><span class="dish-lbl">2岁半</span><span class="dish kid">芝士焗南瓜</span><span class="dish kid">鳕鱼杨梅虾球</span><span class="dish kid">无骨宋嫂鱼羹</span><span class="dish kid">石磨豆腐</span></div>
+          <div class="actions"><a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E6%96%B0%E5%91%A8%E8%AE%B0%20%E6%B2%88%E5%A1%98%E6%A1%A5&city=330100&callnative=0">高德搜门店 ↗</a></div>
+        </div>
+
+        <div class="food-card" data-area="gongshu">
+          <div class="fc-top"><div><div class="fc-name">食为鲜酒家（湖墅南路一带）</div><div class="fc-loc">沈塘桥片区 · 必比登</div></div><span class="badge b-green">必比登</span></div>
+          <div class="dish-row"><span class="dish-lbl">大人</span><span class="dish">家常杭帮菜</span></div>
+          <div class="dish-row"><span class="dish-lbl">2岁半</span><span class="dish kid">清蒸鱼</span><span class="dish kid">蒸蛋</span><span class="dish kid">豆腐羹</span></div>
+          <div class="actions"><a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E9%A3%9F%E4%B8%BA%E9%B2%9C%E9%85%92%E5%AE%B6%20%E6%B9%96%E5%A2%85%E5%8D%97%E8%B7%AF&city=330100&callnative=0">高德搜门店 ↗</a></div>
+        </div>
+
+        <div class="food-card" data-area="gongshu">
+          <div class="fc-top"><div><div class="fc-name">复兴面王（河东路店）</div><div class="fc-loc">拱墅区 · 必比登面馆</div></div><span class="badge b-green">必比登</span></div>
+          <div class="dish-row"><span class="dish-lbl">大人</span><span class="dish">现炒浇头面</span><span class="dish">大排/腰花面</span></div>
+          <div class="dish-row"><span class="dish-lbl">2岁半</span><span class="dish kid">片儿川（煮烂少盐）</span></div>
+          <div class="actions"><a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E5%A4%8D%E5%85%B4%E9%9D%A2%E7%8E%8B%20%E6%B2%B3%E4%B8%9C%E8%B7%AF&city=330100&callnative=0">高德导航 ↗</a></div>
+        </div>
+
+        <div class="food-card" data-area="gongshu">
+          <div class="fc-top"><div><div class="fc-name">银泰 5 楼 · 新白鹿</div><div class="fc-loc">西湖文化广场 · 距两馆 200m</div></div><span class="badge b-soft">最省心</span></div>
+          <div class="dish-row"><span class="dish-lbl">大人</span><span class="dish">蛋黄豆腐</span><span class="dish">东坡肉</span></div>
+          <div class="dish-row"><span class="dish-lbl">2岁半</span><span class="dish kid">西湖牛肉羹</span><span class="dish kid">蒸水蛋</span><span class="dish kid">小白菜</span></div>
+          <div class="actions"><a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E6%96%B0%E7%99%BD%E9%B9%BF%20%E8%A5%BF%E6%B9%96%E6%96%87%E5%8C%96%E5%B9%BF%E5%9C%BA&city=330100&callnative=0">高德导航 ↗</a></div>
+        </div>
+
+        <div class="food-card" data-area="wulin">
+          <div class="fc-top"><div><div class="fc-name">杭州酒家（延安路总店）</div><div class="fc-loc">湖滨 · 周五午饭</div></div><span class="badge b-purple">老字号</span></div>
+          <div class="dish-row"><span class="dish-lbl">大人</span><span class="dish">笋壳鱼西湖醋鱼</span><span class="dish">叫花鸡</span></div>
+          <div class="dish-row"><span class="dish-lbl">2岁半</span><span class="dish kid">龙井虾仁</span><span class="dish kid">江南点心</span></div>
+          <div class="actions"><a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E6%9D%AD%E5%B7%9E%E9%85%92%E5%AE%B6%E5%BB%B6%E5%AE%89%E8%B7%AF%E6%80%BB%E5%BA%97&city=330100&callnative=0">高德导航 ↗</a></div>
+        </div>
+
+        <div class="food-card" data-area="wulin">
+          <div class="fc-top"><div><div class="fc-name">知味观窗口 / 翔园生煎</div><div class="fc-loc">湖滨 / 朝晖拱墅</div></div><span class="badge b-amber">早点小吃</span></div>
+          <div class="dish-row"><span class="dish-lbl">大人</span><span class="dish">底脆生煎</span><span class="dish">葱包烩</span><span class="dish">定胜糕</span></div>
+          <div class="dish-row"><span class="dish-lbl">2岁半</span><span class="dish kid">鲜肉小笼</span><span class="dish kid">虾仁小馄饨</span></div>
+          <div class="actions"><a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E7%9F%A5%E5%91%B3%E8%A7%82%E6%B9%96%E6%BB%A8%E6%80%BB%E5%BA%97&city=330100&callnative=0">导航知味观 ↗</a></div>
+        </div>
+
+        <div class="food-card" data-area="monline">
+          <div class="fc-top"><div><div class="fc-name">西溪天堂商业街（A 线）</div><div class="fc-loc">周家村出口步行几分钟</div></div><span class="badge b-green">母婴友好</span></div>
+          <div class="dish-row"><span class="dish-lbl">特点</span><span class="dish kid">干净母婴室</span><span class="dish kid">儿童椅齐</span><span class="dish">杭帮菜/面馆</span></div>
+          <div class="actions"><a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E8%A5%BF%E6%BA%AA%E5%A4%A9%E5%A0%82%E5%95%86%E4%B8%9A%E8%A1%97&city=330100&callnative=0">高德导航 ↗</a></div>
+        </div>
+
+        <div class="food-card" data-area="monline">
+          <div class="fc-top"><div><div class="fc-name">老桥头面馆 / 运河上街（C 线）</div><div class="fc-loc">小河直街 1-6 号 / 桥西旁</div></div><span class="badge b-green">周一近处</span></div>
+          <div class="dish-row"><span class="dish-lbl">大人</span><span class="dish">片儿川</span><span class="dish">拌川</span></div>
+          <div class="dish-row"><span class="dish-lbl">2岁半</span><span class="dish kid">软烂清淡面</span></div>
+          <div class="actions"><a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E8%BF%90%E6%B2%B3%E4%B8%8A%E8%A1%97%E8%B4%AD%E7%89%A9%E4%B8%AD%E5%BF%83&city=330100&callnative=0">导航运河上街 ↗</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECIALTIES & GIFTS -->
+    <section class="panel" id="p-gift">
+      <div class="box green" style="margin-top:0;">
+        <div class="box-h">带回青岛 · 乘机与顺路采购速记</div>
+        <ul>
+          <li><strong>必须托运</strong>：<strong>张小泉剪刀</strong>（严禁随身）、大罐液态桂花蜜 / 酱料（&gt;100ml）；真空酱鸭也建议放托运。</li>
+          <li><strong>最后一天买鲜货</strong>：知味观现烤鲜肉月饼、定胜糕、条头糕（仅 1–3 天保质期，周一提回青岛正鲜）。</li>
+          <li><strong>2 条顺路集齐线</strong>：① <strong>湖滨/武林线</strong>：知味观（仁和路 83）→ 南宋胡记（in77 D区）→ 卢正浩（龙游路 43）→ 万隆（中山北路 112）；② <strong>河坊街一站线</strong>：万隆总店（中山中路 79）→ 万事利（137）→ 张小泉（180）→ 王星记（200）→ 文娟酱鸭（察院前巷）。</li>
+          <li><strong>避坑</strong>：别在景区路边买无标散茶或长保代工礼盒，认准下面直营老字号门店。</li>
+        </ul>
+      </div>
+
+      <div class="switch">
+        <span class="sw-lbl">杭州必买特产 &amp; 实测小店（点击直达高德导航）：</span>
+      </div>
+      <div class="grid-2">
+        <div class="food-card">
+          <div class="fc-top"><div><div class="fc-name">知味观（湖滨总店）</div><div class="fc-loc">上城区仁和路 83 号 · 07:30–21:00</div></div><span class="badge b-amber">现烤 1–3 天</span></div>
+          <div class="dish-row"><span class="dish-lbl">必买</span><span class="dish kid">鲜肉榨菜月饼</span><span class="dish kid">定胜糕</span><span class="dish">条头糕</span><span class="dish">猫耳朵</span></div>
+          <p class="fc-note">一楼外卖窗口清晨即开，现烤最好吃；记得别提前囤，最后一天买鲜的带走。</p>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E7%9F%A5%E5%91%B3%E8%A7%82%E4%BB%81%E5%92%8C%E8%B7%AF83%E5%8F%B7&city=330100&callnative=0">高德导航 ↗</a>
+            <button class="btn" data-copy="杭州市上城区仁和路83号知味观湖滨总店">复制地址</button>
+          </div>
+        </div>
+
+        <div class="food-card">
+          <div class="fc-top"><div><div class="fc-name">南宋胡记（西湖旗舰店）</div><div class="fc-loc">东坡路湖滨 in77 D区外围 1F · 09:30–22:30</div></div><span class="badge b-amber">7–15 天送人</span></div>
+          <div class="dish-row"><span class="dish-lbl">必买</span><span class="dish kid">荷花酥</span><span class="dish kid">龙井茶酥</span><span class="dish">桂花绿豆糕</span></div>
+          <p class="fc-note">就在知味观旁边；独立小包装颜值高，适合带回青岛送同事朋友。</p>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E5%8D%97%E5%AE%8B%E8%83%A1%E8%AE%B0%E6%B9%96%E6%BB%A8in77&city=330100&callnative=0">高德导航 ↗</a>
+            <button class="btn" data-copy="杭州市上城区东坡路湖滨in77 D区1楼南宋胡记">复制地址</button>
+          </div>
+        </div>
+
+        <div class="food-card">
+          <div class="fc-top"><div><div class="fc-name">卢正浩（西湖龙井茶老字号）</div><div class="fc-loc">拱墅区龙游路 43 号 · 07:30–23:59</div></div><span class="badge b-green">随身/托运均可</span></div>
+          <div class="dish-row"><span class="dish-lbl">选购</span><span class="dish kid">明前特级（送人）</span><span class="dish">雨前茶（自饮）</span></div>
+          <p class="fc-note">市区老店近武林/湖滨；认准「龙井茶证明商标」。也可买<strong>西湖牌</strong>龙井礼盒。梅家坞总店在梅灵南路 10 号。</p>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E5%8D%A2%E6%AD%A3%E6%B5%A9%20%E9%BE%99%E6%B8%B8%E8%B7%AF43%E5%8F%B7&city=330100&callnative=0">导航龙游路店 ↗</a>
+            <button class="btn" data-copy="杭州市拱墅区龙游路43号卢正浩">复制地址</button>
+          </div>
+        </div>
+
+        <div class="food-card">
+          <div class="fc-top"><div><div class="fc-name">万隆火腿庄（百年腌腊）</div><div class="fc-loc">中山中路 79 号总店 / 中山北路 112 号</div></div><span class="badge b-blue">真空装建议托运</span></div>
+          <div class="dish-row"><span class="dish-lbl">必买</span><span class="dish kid">真空酱鸭</span><span class="dish">金华火腿</span><span class="dish">酱肉/香肠</span></div>
+          <p class="fc-note">中北店（近凤起路，约 08:30–20:30）离酒店更近！一定买<strong>真空独立包装</strong>，回家蒸透就能吃。</p>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E4%B8%87%E9%9A%86%E7%81%AB%E8%85%BF%E5%BA%84%20%E4%B8%AD%E5%B1%B1%E5%8C%97%E8%B7%AF112%E5%8F%B7&city=330100&callnative=0">导航中北店 ↗</a>
+            <a class="btn" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E4%B8%87%E9%9A%86%E7%81%AB%E8%85%BF%E5%BA%84%20%E4%B8%AD%E5%B1%B1%E4%B8%AD%E8%B7%AF79%E5%8F%B7&city=330100&callnative=0">河坊街总店 ↗</a>
+          </div>
+        </div>
+
+        <div class="food-card">
+          <div class="fc-top"><div><div class="fc-name">文娟酱鸭（察院前巷酱货街）</div><div class="fc-loc">上城区中山南路察院前巷 · 白天营业</div></div><span class="badge b-amber">12 月正旺季</span></div>
+          <div class="dish-row"><span class="dish-lbl">特色</span><span class="dish kid">杭城酱鸭顶流</span><span class="dish">冬季酱货</span></div>
+          <p class="fc-note">每年 11 月至春节前才卖得最火，刚好赶上！旺季人多建议早点去（问能否真空封装再托运）。</p>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E6%96%87%E5%A8%9F%E9%85%B1%E9%B8%AD%20%E5%AF%9F%E9%99%A2%E5%89%8D%E5%B7%B7&city=330100&callnative=0">高德导航 ↗</a>
+            <button class="btn" data-copy="杭州市上城区中山南路察院前巷文娟酱鸭">复制地址</button>
+          </div>
+        </div>
+
+        <div class="food-card">
+          <div class="fc-top"><div><div class="fc-name">三家村藕粉 / 佳藕天成</div><div class="fc-loc">大型超市（世纪联华等）/ 老字号专卖</div></div><span class="badge b-green">老人娃都能喝</span></div>
+          <div class="dish-row"><span class="dish-lbl">必买</span><span class="dish kid">非遗手削藕粉</span><span class="dish kid">龙井藕粉</span></div>
+          <p class="fc-note">冲出来半透明琥珀色，好消化；粉状便携不占重，去酒店周边大超市顺手就能拎几盒。</p>
+          <div class="actions"><a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E4%B8%89%E5%AE%B6%E6%9D%91%E8%97%95%E7%B2%89&city=330100&callnative=0">高德搜门店 ↗</a></div>
+        </div>
+
+        <div class="food-card">
+          <div class="fc-top"><div><div class="fc-name">万事利丝绸（国礼级）</div><div class="fc-loc">河坊街 137 号 / 岳庙北山路 81 号 · 09:00–22:00</div></div><span class="badge b-purple">送长辈/对象</span></div>
+          <div class="dish-row"><span class="dish-lbl">品牌</span><span class="dish kid">万事利</span><span class="dish">都锦生</span></div>
+          <p class="fc-note">商场店（杭州大厦等）10:00–22:00；看清桑蚕丝含量标签，别在路边小摊贪便宜。</p>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E4%B8%87%E4%BA%8B%E5%88%A9%E4%B8%9D%E7%BB%B8%E6%B2%B3%E5%9D%8A%E8%A1%97137%E5%8F%B7&city=330100&callnative=0">导航河坊街店 ↗</a>
+            <a class="btn" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E4%B8%AD%E5%9B%BD%E4%B8%9D%E7%BB%B8%E5%9F%8E&city=330100&callnative=0">中国丝绸城 ↗</a>
+          </div>
+        </div>
+
+        <div class="food-card">
+          <div class="fc-top"><div><div class="fc-name">王星记扇庄 &amp; 张小泉（河坊街）</div><div class="fc-loc">河坊街 200 号 / 180 号 · 09:00–22:00</div></div><span class="badge b-red">剪刀必托运</span></div>
+          <div class="dish-row"><span class="dish-lbl">非遗</span><span class="dish kid">黑纸扇 / 檀香扇</span><span class="dish">工艺/家用剪</span></div>
+          <p class="fc-note">两家店紧挨着，一站买齐国家级非遗「杭扇 · 杭剪」。<strong>剪刀严禁随身登机，必塞托运箱。</strong></p>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E7%8E%8B%E6%98%9F%E8%AE%B0%E6%89%87%E5%BA%84%E6%B2%B3%E5%9D%8A%E8%A1%97&city=330100&callnative=0">导航王星记 ↗</a>
+            <a class="btn" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E5%BC%A0%E5%B0%8F%E6%B3%89%E6%B2%B3%E5%9D%8A%E8%A1%97180%E5%8F%B7&city=330100&callnative=0">导航张小泉 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="switch" style="margin-top:14px;">
+        <span class="sw-lbl">杭州独有特色 &amp; 非遗体验（顺路可看）：</span>
+      </div>
+      <div class="grid-2">
+        <div class="food-card">
+          <div class="fc-top"><div><div class="fc-name">杭州手工艺活态馆（桥西）</div><div class="fc-loc">紧挨伞/刀剪剑/扇博物馆 · 车程 10–15 min</div></div><span class="badge b-purple">非遗手作</span></div>
+          <p class="fc-note">能现场看老师傅做油纸伞、陶艺、扎染、杭绣，周末/周一 C 线顺路带 2 岁半娃看手艺人怎么做出一件东西。</p>
+          <div class="actions"><a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E6%9D%AD%E5%B7%9E%E6%89%8B%E5%B7%A5%E8%89%BA%E6%B4%BB%E6%80%81%E9%A6%86&city=330100&callnative=0">高德导航 ↗</a></div>
+        </div>
+
+        <div class="food-card">
+          <div class="fc-top"><div><div class="fc-name">3 元水上巴士 1 号线</div><div class="fc-loc">武林门 ⇄ 拱宸桥 · 支付宝公交码直刷</div></div><span class="badge b-blue">杭州专属体验</span></div>
+          <p class="fc-note">全国最便宜城市水上公交，约 20–30 分钟慢看大运河两岸老桥与民居（推车折叠，查「水上巴士」小程序看班次）。</p>
+          <div class="actions">
+            <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E6%AD%A6%E6%9E%97%E9%97%A8%E7%A0%81%E5%A4%B4&city=330100&callnative=0">导航武林门码头 ↗</a>
+            <button class="btn gzh" data-copy="杭州水上巴士">复制公众号</button>
+          </div>
+        </div>
+
+        <div class="food-card">
+          <div class="fc-top"><div><div class="fc-name">河坊街 &amp; 南宋御街</div><div class="fc-loc">南宋老街 · 非遗概念星巴克</div></div><span class="badge b-amber">市井烟火</span></div>
+          <p class="fc-note">若多出空档可顺逛：古建筑里的王星记、张小泉，以及融合杭罗非遗与宋韵的河坊街非遗概念店（避开主街散装高价特产）。</p>
+          <div class="actions"><a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E6%B2%B3%E5%9D%8A%E8%A1%97%20%E5%8D%97%E5%AE%8B%E5%BE%A1%E8%A1%97&city=330100&callnative=0">高德导航 ↗</a></div>
+        </div>
+
+        <div class="food-card">
+          <div class="fc-top"><div><div class="fc-name">杭州美食三大件</div><div class="fc-loc">杭州独有味道记忆</div></div><span class="badge b-green">必尝清单</span></div>
+          <div class="dish-row"><span class="dish kid">东坡肉</span><span class="dish kid">龙井虾仁</span><span class="dish kid">笋壳鱼西湖醋鱼</span><span class="dish">油爆河虾</span><span class="dish">片儿川</span><span class="dish">葱包烩</span></div>
+          <p class="fc-note">周五杭州酒家、新周记 + 周日老头儿油爆虾，一趟基本就吃全了。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKLIST -->
+    <section class="panel" id="p-check">
+      <div class="prog">
+        <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+        <div class="prog-txt" id="pt">0 / 15 已准备</div>
+      </div>
+      <div class="grid-2">
+        <div class="chk-card">
+          <div class="chk-h">预约与订位</div>
+          <label class="chk-row"><input type="checkbox" data-k="k1" /><span><strong>今天 12/24</strong> 约「浙江自然博物院杭州馆」12/27 上午一大一小</span></label>
+          <label class="chk-row"><input type="checkbox" data-k="k2" /><span><strong>明天 12/25</strong> 约「浙江省科技馆」12/26 上午（<strong>含娃名额</strong>）</span></label>
+          <label class="chk-row"><input type="checkbox" data-k="k3" /><span>周日 17:30 打 0571-88031919 问老头儿油爆虾等位</span></label>
+        </div>
+
+        <div class="chk-card">
+          <div class="chk-h">证件与机场</div>
+          <label class="chk-row"><input type="checkbox" data-k="k4" /><span>大人身份证原件 + <strong>孩子户口本原件</strong>（随身不托运）</span></label>
+          <label class="chk-row"><input type="checkbox" data-k="k5" /><span>娃走人工安检通道；推车如需登机口托运，先在柜台挂条</span></label>
+          <label class="chk-row"><input type="checkbox" data-k="k6" /><span>安检前倒空水杯，过检后接热水（萧山 T3 母婴室 B22 旁）</span></label>
+          <label class="chk-row"><input type="checkbox" data-k="k7" /><span>周四晚试好上课电脑、电源和有线网转接器</span></label>
+        </div>
+
+        <div class="chk-card">
+          <div class="chk-h">喝奶与热水</div>
+          <label class="chk-row"><input type="checkbox" data-k="k8" /><span>500ml 防漏保温杯（只装水）+ 孩子饮水杯</span></label>
+          <label class="chk-row"><input type="checkbox" data-k="k9" /><span>带刻度奶杯两只 + 分装盒 / 原装量勺</span></label>
+          <label class="chk-row"><input type="checkbox" data-k="k10" /><span>日常顿数 × 4 + 2 顿备用（随身放 2 顿）</span></label>
+          <label class="chk-row"><input type="checkbox" data-k="k11" /><span>入住确认烧水壶与饮用水；常温纯牛奶先少量试喝观察</span></label>
+        </div>
+
+        <div class="chk-card">
+          <div class="chk-h">保暖与随身护理</div>
+          <label class="chk-row"><input type="checkbox" data-k="k12" /><span>厚羽绒、帽子、手套、围巾、备用内层和袜子</span></label>
+          <label class="chk-row"><input type="checkbox" data-k="k13" /><span>无香精厚质儿童保湿霜（≤100ml 随身）+ 润肤打底</span></label>
+          <label class="chk-row"><input type="checkbox" data-k="k14" /><span>宽松纯棉长裤 + 孩子单独一条小毛巾 + 指甲剪</span></label>
+          <label class="chk-row"><input type="checkbox" data-k="k15" /><span>（可选）周一买现烤糕点/真空酱鸭；剪刀类必放托运箱</span></label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>最后同步：2026-12-24 15:00 · 均未代订未购票 · 车程按上塘路 333 号海外海估算，出门前查实时营业与天气。</span>
+    <span>彩蛋备选：烂苹果乐园《WA!恐龙》 / 湘湖长乔极地海洋公园</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast">已复制</div>
+
+<script>
+(function(){
+  const toast = document.getElementById('toast');
+  let timer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove('show'), 1400);
+  }
+  function copyText(txt){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast('已复制：' + txt)).catch(() => fallbackCopy(txt));
+    } else { fallbackCopy(txt); }
+  }
+  function fallbackCopy(txt){
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('已复制：' + txt); } catch(e) { showToast('请长按手动复制'); }
+    document.body.removeChild(ta);
+  }
+
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  function go(id){
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === id));
+    panels.forEach(p => p.classList.toggle('active', p.id === 'p-' + id));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  tabs.forEach(t => t.addEventListener('click', () => go(t.dataset.tab)));
+  document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => go(b.dataset.jump)));
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copyText(b.dataset.copy)));
+
+  document.querySelectorAll('[data-sat]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-sat]').forEach(x => x.classList.toggle('active', x === b));
+    document.getElementById('sat-zjlib').classList.toggle('hidden', b.dataset.sat !== 'zjlib');
+    document.getElementById('sat-canal').classList.toggle('hidden', b.dataset.sat !== 'canal');
+  }));
+
+  document.querySelectorAll('[data-mon]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-mon]').forEach(x => x.classList.toggle('active', x === b));
+    ['A','B','C'].forEach(k => document.getElementById('mon-' + k).classList.toggle('hidden', b.dataset.mon !== k));
+  }));
+
+  document.querySelectorAll('[data-food]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-food]').forEach(x => x.classList.toggle('active', x === b));
+    const f = b.dataset.food;
+    document.querySelectorAll('#food-grid .food-card').forEach(c => c.classList.toggle('hidden', f !== 'all' && c.dataset.area !== f));
+  }));
+
+  const boxes = document.querySelectorAll('.chk-row input[type="checkbox"]');
+  const pf = document.getElementById('pf'), pt = document.getElementById('pt');
+  const key = 'hz_partner_chk_v1';
+  let st = {};
+  try { st = JSON.parse(localStorage.getItem(key) || '{}'); } catch(e) {}
+  function sync(){
+    let n = 0;
+    boxes.forEach(b => {
+      b.closest('.chk-row').classList.toggle('done', b.checked);
+      if (b.checked) n++;
+    });
+    pf.style.width = (boxes.length ? Math.round(n / boxes.length * 100) : 0) + '%';
+    pt.textContent = n + ' / ' + boxes.length + ' 已准备';
+  }
+  boxes.forEach(b => {
+    if (st[b.dataset.k]) b.checked = true;
+    b.addEventListener('change', () => {
+      st[b.dataset.k] = b.checked;
+      try { localStorage.setItem(key, JSON.stringify(st)); } catch(e) {}
+      sync();
+    });
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

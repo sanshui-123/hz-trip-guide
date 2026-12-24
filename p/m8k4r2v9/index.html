@@ -498,12 +498,70 @@
   .chk-row {
     display: flex;
     align-items: flex-start;
-    gap: 9px;
-    font-size: 13px;
+    gap: 10px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--hz-soft);
     cursor: pointer;
+    min-height: 42px;
+    box-sizing: border-box;
+    transition: background .15s;
   }
-  .chk-row input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--hz-green); flex-shrink: 0; }
+  .chk-row input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--hz-green); flex-shrink: 0; }
+  .chk-row.done { background: var(--hz-green-bg); }
   .chk-row.done span { text-decoration: line-through; color: var(--hz-muted); }
+
+  /* Interactive mini dashboard & notes */
+  .todo-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--hz-card);
+    border: 1.5px solid var(--hz-blue);
+    border-radius: var(--hz-r);
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    color: inherit;
+  }
+  .todo-bar-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .todo-bar-t { font-size: 13.5px; font-weight: 800; }
+  .todo-bar-s { font-size: 12px; color: var(--hz-muted); font-variant-numeric: tabular-nums; }
+  .todo-bar-go {
+    font-size: 12px; font-weight: 800; color: #fff;
+    background: var(--hz-blue); padding: 6px 11px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+  }
+  .chk-ctrl {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    margin-bottom: 10px;
+  }
+  .chk-note-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 6px;
+  }
+  @media (max-width: 640px) { .chk-note-grid { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: var(--hz-muted); }
+  .field input, .field textarea {
+    font-family: inherit; font-size: 13.5px; color: var(--hz-ink);
+    border: 1px solid var(--hz-line); border-radius: 8px; padding: 8px 10px;
+    background: var(--hz-bg); width: 100%; box-sizing: border-box;
+  }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--hz-blue); background: #fff; }
+  .local-hint { font-size: 11.5px; color: var(--hz-muted); margin-top: 6px; }
+  .chk-done-msg {
+    display: none; background: var(--hz-green-bg); color: var(--hz-green);
+    border-radius: var(--hz-r); padding: 14px 16px; font-size: 13.5px; font-weight: 800; text-align: center;
+    margin-bottom: 10px;
+  }
+  .chk-done-msg.show { display: block; }
 
   /* Footer + Toast */
   .foot {
@@ -551,7 +609,7 @@
       <span class="chip">去程 12/25 MU5537 · 07:15 胶东 → 09:05 萧山 T4</span>
       <span class="chip hi">回程 12/28 17:00 SC4772 · T3 · 13:30 出发</span>
       <span class="chip">12/27 晚老头儿油爆虾</span>
-      <span class="chip">同步：12/24 17:53</span>
+      <span class="chip">同步：12/24 18:22</span>
     </div>
     <div class="wx-tip">
       小提示：每个景点和餐厅都配了「高德导航」与「复制地址」。微信里打开时，点右上角 <strong>··· → 在浏览器打开</strong>，跳转导航最顺畅。
@@ -566,12 +624,19 @@
     <button class="tab" data-tab="mon">周一 12/28</button>
     <button class="tab" data-tab="food">美食清单</button>
     <button class="tab" data-tab="gift">特产与特色</button>
-    <button class="tab" data-tab="check">预约与打包</button>
+    <button class="tab" data-tab="check">打卡核对</button>
   </nav>
 
   <main class="body">
     <!-- OVERVIEW -->
     <section class="panel active" id="p-overview">
+      <button class="todo-bar" data-jump="check" type="button">
+        <div class="todo-bar-main">
+          <div class="todo-bar-t" id="ov-todo-t">当下待办进度</div>
+          <div class="todo-bar-s" id="ov-todo-s">点开勾掉已完成项，一键复制未完成清单</div>
+        </div>
+        <span class="todo-bar-go" id="ov-todo-go">去打卡 →</span>
+      </button>
       <div class="grid-2">
         <button class="day-card" data-jump="fri">
           <div class="dc-top"><span class="dc-date">周五 12/25</span><span class="badge b-purple">白天三人 → 晚爸单飞</span></div>
@@ -638,8 +703,8 @@
         <div class="box amber">
           <div class="box-h">2 个必约（均未代约）</div>
           <ul>
-            <li><strong>今天 12/24 约</strong>：浙江自然博物院杭州馆（12/27 周日上午一大一小）</li>
-            <li><strong>明天 12/25 约</strong>：浙江省科技馆（12/26 周六上午，<strong>娃也要占名额</strong>）</li>
+            <li><strong>今天 12/24 约</strong>：浙江自然博物院<strong>杭州馆</strong>（12/27 周日上午；<strong>未满 3 周岁免约，只需约爸爸 1 人</strong>）</li>
+            <li><strong>明天 12/25 18:00 抢</strong>：浙江省科技馆（12/26 周六上午，18/20/22/23 四批放票；<strong>娃也要占名额</strong>）</li>
           </ul>
           <div class="actions" style="margin-top:10px;">
             <button class="btn gzh" data-copy="浙江自然博物院">复制「浙江自然博物院」</button>
@@ -737,7 +802,7 @@
           <div class="c-tags"><span class="tag age">2岁半动手因果</span><span class="tag">免费 · 电梯推车顺</span><span class="tag">周一二闭</span></div>
           <p class="c-desc">1F 看宇宙、海底、气象台风、蛟龙号模型；2F 玩互动装置和机器人表演，3F 直接跳过。</p>
           <div class="c-grow"><strong>2 岁半怎么玩：</strong>别讲物理原理，只问“你按一下，会发生什么？”让娃自己发现风、水、小球的因果。</div>
-          <div class="c-warn"><strong>明天 12/25 必约：</strong>周末需提前 1 天在公众号实名预约，<strong>孩子也要占名额</strong>。</div>
+          <div class="c-warn"><strong>明天 12/25 18:00 放票：</strong>分 18/20/22/23 点四批放号，<strong>孩子也要占名额</strong>（填户口本上的 18 位身份证号）。</div>
           <div class="actions">
             <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E6%B5%99%E6%B1%9F%E7%9C%81%E7%A7%91%E6%8A%80%E9%A6%86&city=330100&callnative=0">高德导航 ↗</a>
             <button class="btn gzh" data-copy="浙江省科技馆">复制公众号名</button>
@@ -813,8 +878,8 @@
           <div class="c-head"><span class="badge b-blue">爸单飞</span><span class="c-title">浙江自然博物院杭州馆（西湖文化广场 6 号）</span><span class="c-meta">车程 5–10 min</span></div>
           <div class="c-tags"><span class="tag age">2岁半动物世界观</span><span class="tag">免费借童车</span><span class="tag">三楼母婴室</span><span class="tag">周一闭</span></div>
           <p class="c-desc"><strong>从下往上逛</strong>：1F 生命长墙/灰鲸骨架 → 2F 马门溪龙/北极熊（怕大骨架绕开）→ 3F 珍稀动物生态。</p>
-          <div class="c-grow"><strong>2 岁半怎么玩：</strong>不念讲解牌！玩「比大小 + 学叫声」：“它的脖子比爸爸高吗？脚掌和咱家狗狗谁大？”</div>
-          <div class="c-warn"><strong>今天 12/24 必约：</strong>微信「浙江自然博物院」→ 自博服务 → <strong>杭州馆预约</strong>（别选成安吉馆！）。</div>
+          <div class="c-grow"><strong>2 岁半怎么玩：</strong>不念讲解牌！玩「比大小 + 学叫声」：“它的脖子比爸爸高吗？脚掌和小狗谁大？”</div>
+          <div class="c-warn"><strong>今天 12/24 必约：</strong>微信「浙江自然博物院」→ 自博服务 → <strong>杭州馆预约</strong>（别选成安吉馆！<strong>未满 3 周岁免约，只需约爸爸 1 人</strong>）。</div>
           <div class="actions">
             <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E6%B5%99%E6%B1%9F%E8%87%AA%E7%84%B6%E5%8D%9A%E7%89%A9%E9%99%A2%E6%9D%AD%E5%B7%9E%E9%A6%86&city=330100&callnative=0">高德导航 ↗</a>
             <button class="btn gzh" data-copy="浙江自然博物院">复制公众号名</button>
@@ -1155,45 +1220,83 @@
     <section class="panel" id="p-check">
       <div class="prog">
         <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
-        <div class="prog-txt" id="pt">0 / 15 已准备</div>
+        <div class="prog-txt" id="pt">0 / 22 已完成</div>
       </div>
-      <div class="grid-2">
+
+      <div class="chk-ctrl">
+        <button class="pill active" data-cfilter="all" type="button">全部</button>
+        <button class="pill" data-cfilter="todo" type="button" id="btn-todo-filter">只看未完成</button>
+        <button class="btn gzh" id="btn-copy-todo" type="button">复制未完成清单发助手</button>
+        <button class="btn" id="btn-reset-chk" type="button">重置</button>
+      </div>
+
+      <div class="chk-done-msg" id="chk-done-msg">全部勾选完成，放心出发 / 返程！</div>
+
+      <div class="chk-card" style="margin-bottom:10px;">
+        <div class="chk-h">行程决策与随手记（仅存你手机本地）</div>
+        <div class="switch" style="margin:2px 0 6px;">
+          <span class="sw-lbl">周一 12/28 选定：</span>
+          <button class="pill active" data-pick-mon="待定" type="button">待定</button>
+          <button class="pill" data-pick-mon="A 西溪摇橹船" type="button">A 西溪</button>
+          <button class="pill" data-pick-mon="B 动物园+花港" type="button">B 动物园</button>
+          <button class="pill" data-pick-mon="C 桥西伞·刀剪剑" type="button">C 桥西馆</button>
+        </div>
+        <div class="chk-note-grid">
+          <label class="field">酒店房号 / 晚宴桌号<input type="text" data-n="room" placeholder="入住后顺手填，方便随时看" /></label>
+          <label class="field">场馆预约确认备注<input type="text" data-n="book" placeholder="例如：自然馆已约、科技馆待 18:00 抢" /></label>
+        </div>
+        <label class="field" style="margin-top:8px;">临时备忘 / 还差什么<textarea rows="2" data-n="memo" placeholder="随便写，会自动保存在这台手机浏览器里"></textarea></label>
+        <div class="local-hint">说明：所有勾选和填写内容只存在你本机浏览器（localStorage），不会上传到网络，也不会同步到他人手机。要让我到点只提醒未完成项，点「复制未完成清单发助手」粘回聊天即可。</div>
+      </div>
+
+      <div class="grid-2" id="chk-groups">
         <div class="chk-card">
-          <div class="chk-h">预约与订位</div>
-          <label class="chk-row"><input type="checkbox" data-k="k1" /><span><strong>今天 12/24</strong> 约「浙江自然博物院杭州馆」12/27 上午一大一小</span></label>
-          <label class="chk-row"><input type="checkbox" data-k="k2" /><span><strong>明天 12/25</strong> 约「浙江省科技馆」12/26 上午（<strong>含娃名额</strong>）</span></label>
-          <label class="chk-row"><input type="checkbox" data-k="k3" /><span>周日 17:30 打 0571-88031919 问老头儿油爆虾等位</span></label>
+          <div class="chk-h">1. 今晚出门前 · 12/24</div>
+          <label class="chk-row" data-p="今晚"><input type="checkbox" data-k="t1" /><span>洗衣机衣服掏出、晾衣收进屋、脏衣归拢</span></label>
+          <label class="chk-row" data-p="今晚"><input type="checkbox" data-k="t2" /><span>关紧门窗、倒厨余垃圾、清易坏食物、关燃气阀/多余电源</span></label>
+          <label class="chk-row" data-p="今晚"><input type="checkbox" data-k="t3" /><span>家中照看交接妥当（4 天粮水/物品收好）</span></label>
+          <label class="chk-row" data-p="今晚"><input type="checkbox" data-k="t4" /><span><strong>约 12/27 浙江自然博物院「杭州馆」</strong>（未满 3 岁免约，只约大人 1 人）</span></label>
+          <label class="chk-row" data-p="今晚"><input type="checkbox" data-k="t5" /><span><strong>随身包</strong>：身份证原件 + 宝宝户口本整本原件 + 充电宝 + 电脑/电源/有线网转接器</span></label>
+          <label class="chk-row" data-p="今晚"><input type="checkbox" data-k="t6" /><span><strong>随身带娃</strong>：空水杯/饮水杯 + 1–2 瓶未开封奶（或平日奶兜底）+ 保湿霜(≤100mL) + 湿巾/备用衣裤</span></label>
+          <label class="chk-row" data-p="今晚"><input type="checkbox" data-k="t7" /><span><strong>托运箱</strong>：厚保暖衣/帽子手套围巾 + 晚宴装 + 宽松纯棉内层 + 单独小毛巾 + <strong>指甲剪(必托运)</strong></span></label>
+          <label class="chk-row" data-p="今晚"><input type="checkbox" data-k="t8" /><span><strong>防漏托运</strong>：护肤油/霜拧紧套密封袋 + 常温奶 4–6 瓶套袋放箱子中间 + 折叠推车防风罩</span></label>
+          <label class="chk-row" data-p="今晚"><input type="checkbox" data-k="t9" /><span>设好明早起床闹钟 + 睡前查航旅纵横/东航 App 动态</span></label>
         </div>
 
         <div class="chk-card">
-          <div class="chk-h">证件与机场</div>
-          <label class="chk-row"><input type="checkbox" data-k="k4" /><span>大人身份证原件 + <strong>孩子户口本原件</strong>（随身不托运）</span></label>
-          <label class="chk-row"><input type="checkbox" data-k="k5" /><span>娃走人工安检通道；推车如需登机口托运，先在柜台挂条</span></label>
-          <label class="chk-row"><input type="checkbox" data-k="k6" /><span>安检前倒空水杯，过检后接热水（萧山 T3 母婴室 B22 旁）</span></label>
-          <label class="chk-row"><input type="checkbox" data-k="k7" /><span>周四晚试好上课电脑、电源和有线网转接器</span></label>
+          <div class="chk-h">2. 明早去机场 · 12/25</div>
+          <label class="chk-row" data-p="明早"><input type="checkbox" data-k="m1" /><span>确认送机车到齐、行李箱与折叠推车放得下</span></label>
+          <label class="chk-row" data-p="明早"><input type="checkbox" data-k="m2" /><span>看一眼 MU5537（07:15 胶东→09:05 萧山 T4）有无延误或除冰</span></label>
+          <label class="chk-row" data-p="明早"><input type="checkbox" data-k="m3" /><span>东航人工柜台打纸质登机牌 + 推车挂行李条 + 托运行李</span></label>
+          <label class="chk-row" data-p="明早"><input type="checkbox" data-k="m4" /><span>人工/家庭安检通道（主动说明带娃与奶），安检前倒空水杯</span></label>
         </div>
 
         <div class="chk-card">
-          <div class="chk-h">喝奶与热水</div>
-          <label class="chk-row"><input type="checkbox" data-k="k8" /><span>500ml 防漏保温杯（只装水）+ 孩子饮水杯</span></label>
-          <label class="chk-row"><input type="checkbox" data-k="k9" /><span>带刻度奶杯两只 + 分装盒 / 原装量勺</span></label>
-          <label class="chk-row"><input type="checkbox" data-k="k10" /><span>日常顿数 × 4 + 2 顿备用（随身放 2 顿）</span></label>
-          <label class="chk-row"><input type="checkbox" data-k="k11" /><span>入住确认烧水壶与饮用水；常温纯牛奶先少量试喝观察</span></label>
+          <div class="chk-h">3. 周五杭州 · 12/25</div>
+          <label class="chk-row" data-p="周五"><input type="checkbox" data-k="f1" /><span>萧山 T4 落地打车到海外海（上塘路 333 号），问提前入住/存行李</span></label>
+          <label class="chk-row" data-p="周五"><input type="checkbox" data-k="f2" /><span><strong>18:00 抢周六「浙江省科技馆」放票</strong>（18/20/22/23 四批，娃也要占名额）</span></label>
+          <label class="chk-row" data-p="周五"><input type="checkbox" data-k="f3" /><span>午饭杭州酒家 → 湖滨二公园 30–40 min 即撤 → 14:00 午休 2 小时</span></label>
+          <label class="chk-row" data-p="周五"><input type="checkbox" data-k="f4" /><span>妈妈 17:30 五楼海政厅晚宴；爸爸带娃新周记 + 19:30 武林喷泉</span></label>
         </div>
 
         <div class="chk-card">
-          <div class="chk-h">保暖与随身护理</div>
-          <label class="chk-row"><input type="checkbox" data-k="k12" /><span>厚羽绒、帽子、手套、围巾、备用内层和袜子</span></label>
-          <label class="chk-row"><input type="checkbox" data-k="k13" /><span>无香精厚质儿童保湿霜（≤100ml 随身）+ 润肤打底</span></label>
-          <label class="chk-row"><input type="checkbox" data-k="k14" /><span>宽松纯棉长裤 + 孩子单独一条小毛巾 + 指甲剪</span></label>
-          <label class="chk-row"><input type="checkbox" data-k="k15" /><span>（可选）周一买现烤糕点/真空酱鸭；剪刀类必放托运箱</span></label>
+          <div class="chk-h">4. 周六 &amp; 周日 · 12/26–27</div>
+          <label class="chk-row" data-p="周末"><input type="checkbox" data-k="w1" /><span>周六 09:00 浙江省科技馆（1F–2F），注意 -2～5℃ 有薄冰保暖</span></label>
+          <label class="chk-row" data-p="周末"><input type="checkbox" data-k="w2" /><span>周日 09:30 浙江自然博物院杭州馆（别走错去安吉馆）</span></label>
+          <label class="chk-row" data-p="周末"><input type="checkbox" data-k="w3" /><span>周日 17:30 打 0571-88031919 问老头儿油爆虾等位，18:00 会合吃</span></label>
+        </div>
+
+        <div class="chk-card">
+          <div class="chk-h">5. 周一返程 · 12/28</div>
+          <label class="chk-row" data-p="周一"><input type="checkbox" data-k="r1" /><span>定好周一上午路线 A / B / C（剪刀类特产必放托运）</span></label>
+          <label class="chk-row" data-p="周一"><input type="checkbox" data-k="r2" /><span><strong>13:30 必从酒店出发去萧山 T3</strong>（不是 T4！核对证件随身+倒空水杯）</span></label>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="foot">
-    <span>最后同步：2026-12-24 17:53 · 均未代订未购票 · 车程按上塘路 333 号海外海估算，出门前查实时营业与天气。</span>
+    <span>最后同步：2026-12-24 18:22 · 均未代订未购票 · 车程按上塘路 333 号海外海估算，出门前查实时营业与天气。</span>
     <span>彩蛋备选：烂苹果乐园《WA!恐龙》 / 湘湖长乔极地海洋公园</span>
   </footer>
 </div>
@@ -1205,10 +1308,11 @@
   const toast = document.getElementById('toast');
   let timer = null;
   function showToast(msg){
-    toast.textContent = msg;
+    const clean = msg.length > 36 ? msg.slice(0, 36) + '…' : msg;
+    toast.textContent = clean;
     toast.classList.add('show');
     clearTimeout(timer);
-    timer = setTimeout(() => toast.classList.remove('show'), 1400);
+    timer = setTimeout(() => toast.classList.remove('show'), 1600);
   }
   function copyText(txt){
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1253,18 +1357,75 @@
 
   const boxes = document.querySelectorAll('.chk-row input[type="checkbox"]');
   const pf = document.getElementById('pf'), pt = document.getElementById('pt');
-  const key = 'hz_partner_chk_v1';
+  const ovT = document.getElementById('ov-todo-t'), ovS = document.getElementById('ov-todo-s'), ovG = document.getElementById('ov-todo-go');
+  const doneMsg = document.getElementById('chk-done-msg');
+  const todoFilterBtn = document.getElementById('btn-todo-filter');
+  const key = 'hz_partner_chk_v2';
+  const noteKey = 'hz_partner_notes_v1';
   let st = {};
+  let notes = {};
+  let cfilter = 'all';
   try { st = JSON.parse(localStorage.getItem(key) || '{}'); } catch(e) {}
+  try { notes = JSON.parse(localStorage.getItem(noteKey) || '{}'); } catch(e) {}
+
+  function saveNotes(){
+    try { localStorage.setItem(noteKey, JSON.stringify(notes)); } catch(e) {}
+  }
+
+  function applyMonPick(val, alsoSwitchTab){
+    document.querySelectorAll('[data-pick-mon]').forEach(x => x.classList.toggle('active', x.dataset.pickMon === val));
+    if (alsoSwitchTab && val && val[0] && ['A','B','C'].includes(val[0])) {
+      const letter = val[0];
+      document.querySelectorAll('[data-mon]').forEach(x => x.classList.toggle('active', x.dataset.mon === letter));
+      ['A','B','C'].forEach(k => document.getElementById('mon-' + k).classList.toggle('hidden', letter !== k));
+    }
+  }
+
+  document.querySelectorAll('[data-pick-mon]').forEach(b => b.addEventListener('click', () => {
+    notes.mon = b.dataset.pickMon;
+    saveNotes();
+    applyMonPick(notes.mon, true);
+    showToast('已记录周一选择：' + notes.mon);
+  }));
+  if (notes.mon) applyMonPick(notes.mon, true);
+
+  document.querySelectorAll('[data-n]').forEach(el => {
+    const k = el.dataset.n;
+    if (notes[k]) el.value = notes[k];
+    el.addEventListener('input', () => { notes[k] = el.value; saveNotes(); });
+  });
+
   function sync(){
     let n = 0;
+    const total = boxes.length;
     boxes.forEach(b => {
-      b.closest('.chk-row').classList.toggle('done', b.checked);
+      const row = b.closest('.chk-row');
+      row.classList.toggle('done', b.checked);
       if (b.checked) n++;
+      row.classList.toggle('hidden', cfilter === 'todo' && b.checked);
     });
-    pf.style.width = (boxes.length ? Math.round(n / boxes.length * 100) : 0) + '%';
-    pt.textContent = n + ' / ' + boxes.length + ' 已准备';
+    document.querySelectorAll('#chk-groups .chk-card').forEach(card => {
+      const visible = card.querySelectorAll('.chk-row:not(.hidden)').length;
+      card.classList.toggle('hidden', cfilter === 'todo' && visible === 0);
+    });
+    const left = total - n;
+    pf.style.width = (total ? Math.round(n / total * 100) : 0) + '%';
+    pt.textContent = n + ' / ' + total + ' 已完成 · 差 ' + left + ' 项';
+    if (todoFilterBtn) todoFilterBtn.textContent = '只看未完成（' + left + '）';
+    if (doneMsg) doneMsg.classList.toggle('show', left === 0 && total > 0);
+    if (ovT && ovS && ovG) {
+      if (left === 0 && total > 0) {
+        ovT.textContent = '全部 ' + total + ' 项已完成';
+        ovS.textContent = '放心出发 / 返程，随手记也已保存';
+        ovG.textContent = '看打卡 →';
+      } else {
+        ovT.textContent = '当下进度：已完成 ' + n + ' / ' + total + '（还差 ' + left + ' 项）';
+        ovS.textContent = (notes.mon && notes.mon !== '待定' ? '周一已选 ' + notes.mon + ' · ' : '') + '点开勾选或一键复制未完成发助手';
+        ovG.textContent = '去核对 →';
+      }
+    }
   }
+
   boxes.forEach(b => {
     if (st[b.dataset.k]) b.checked = true;
     b.addEventListener('change', () => {
@@ -1273,6 +1434,42 @@
       sync();
     });
   });
+
+  document.querySelectorAll('[data-cfilter]').forEach(b => b.addEventListener('click', () => {
+    cfilter = b.dataset.cfilter;
+    document.querySelectorAll('[data-cfilter]').forEach(x => x.classList.toggle('active', x === b));
+    sync();
+  }));
+
+  document.getElementById('btn-copy-todo').addEventListener('click', () => {
+    const items = [];
+    boxes.forEach(b => {
+      if (!b.checked) {
+        const row = b.closest('.chk-row');
+        const phase = row.dataset.p || '';
+        const txt = row.querySelector('span').textContent.trim();
+        items.push('[' + phase + '] ' + txt);
+      }
+    });
+    const extra = [];
+    if (notes.mon && notes.mon !== '待定') extra.push('周一选择：' + notes.mon);
+    if (notes.room && notes.room.trim()) extra.push('房号/桌号：' + notes.room.trim());
+    if (notes.book && notes.book.trim()) extra.push('预约备注：' + notes.book.trim());
+    if (notes.memo && notes.memo.trim()) extra.push('备忘：' + notes.memo.trim());
+    const out = (items.length ? ('还差 ' + items.length + ' 项没完成：\n- ' + items.join('\n- ')) : '清单 22 项已全部完成！')
+      + (extra.length ? '\n' + extra.join('\n') : '');
+    copyText(out);
+  });
+
+  document.getElementById('btn-reset-chk').addEventListener('click', () => {
+    if (!confirm('确定清空所有已勾选的打卡记录吗？（随手记文字会保留）')) return;
+    st = {};
+    try { localStorage.setItem(key, '{}'); } catch(e) {}
+    boxes.forEach(b => b.checked = false);
+    sync();
+    showToast('已重置打卡');
+  });
+
   sync();
 })();
 </script>

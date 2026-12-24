@@ -562,6 +562,33 @@
     margin-bottom: 10px;
   }
   .chk-done-msg.show { display: block; }
+  /* Nearby GPS Radar */
+  .loc-box {
+    background: var(--hz-card);
+    border: 1.5px solid var(--hz-green);
+    border-radius: var(--hz-r);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .loc-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .loc-status { font-size: 12.5px; color: var(--hz-muted); margin-top: 4px; }
+  .loc-anchors { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
+  .dist-badge {
+    display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; background: var(--hz-green-bg); color: var(--hz-green);
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .dist-badge.far { background: var(--hz-soft); color: var(--hz-muted); }
+  .btn.loc-btn { background: var(--hz-green); border-color: var(--hz-green); color: #fff; }
+  .near-mini { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .near-mini-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 10px; border-radius: 10px; background: var(--hz-soft); font-size: 12.5px;
+  }
+  .near-mini-l { min-width: 0; flex: 1; }
+  .near-mini-n { font-weight: 800; }
+  .near-mini-m { font-size: 11.5px; color: var(--hz-muted); margin-top: 1px; }
+
 
   /* Footer + Toast */
   .foot {
@@ -609,7 +636,7 @@
       <span class="chip">去程 12/25 MU5537 · 07:15 胶东 → 预计 08:37 萧山 T4（无餐食）</span>
       <span class="chip hi">回程 12/28 17:00 SC4772 · T3 · 13:30 出发</span>
       <span class="chip">✅ 自然博物院杭州馆已约</span>
-      <span class="chip">同步：12/25 06:24</span>
+      <span class="chip">同步：12/25 06:32</span>
     </div>
     <div class="wx-tip">
       小提示：每个景点和餐厅都配了「百度导航」与「复制地址」。微信里打开时，点右上角 <strong>··· → 在浏览器打开</strong>，跳转导航最顺畅。
@@ -618,6 +645,7 @@
 
   <nav class="nav-wrap" role="tablist">
     <button class="tab active" data-tab="overview">总览</button>
+    <button class="tab" data-tab="near">📍附近推荐</button>
     <button class="tab" data-tab="fri">周五 12/25</button>
     <button class="tab" data-tab="sat">周六 12/26</button>
     <button class="tab" data-tab="sun">周日 12/27</button>
@@ -637,6 +665,17 @@
         </div>
         <span class="todo-bar-go" id="ov-todo-go">去打卡 →</span>
       </button>
+      <div class="loc-box" id="ov-loc-box">
+        <div class="loc-head">
+          <div style="font-weight:800;font-size:13.5px;">📍 离你最近的吃喝 &amp; 商店</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn loc-btn" id="btn-loc-ov" type="button">开启定位排序</button>
+            <button class="btn" data-jump="near" type="button">看全部 26 处 →</button>
+          </div>
+        </div>
+        <div class="loc-status" id="ov-loc-status">打开网页时会自动尝试定位（仅在手机本地算距离，不上传）；也可点「附近推荐」手动选你当前所在片区。</div>
+        <div class="near-mini" id="ov-near-list"></div>
+      </div>
       <div class="grid-2">
         <button class="day-card" data-jump="fri">
           <div class="dc-top"><span class="dc-date">周五 12/25</span><span class="badge b-purple">白天三人 → 晚爸单飞</span></div>
@@ -727,6 +766,29 @@
         <div class="box-h">带回青岛 · 杭州特产速览</div>
         <span style="font-size:12.5px;">老字号认准：<strong>西湖牌/卢正浩</strong>龙井、<strong>三家村</strong>藕粉、<strong>知味观</strong>鲜肉月饼与定胜糕、<strong>万隆</strong>真空酱鸭、<strong>王星记</strong>扇、<strong>张小泉</strong>剪刀（<strong>必须托运</strong>）、<strong>万事利</strong>丝绸。点顶部「特产与特色」看门店导航和避坑。</span>
       </div>
+    </section>
+
+    <!-- NEARBY -->
+    <section class="panel" id="p-near">
+      <div class="loc-box">
+        <div class="loc-head">
+          <div style="font-weight:800;font-size:14px;">📍 按实时定位找最近的店（共 26 处）</div>
+          <button class="btn loc-btn" id="btn-loc-near" type="button">重新获取我的定位</button>
+        </div>
+        <div class="loc-status" id="near-loc-status">首次点「允许」获取位置后自动由近到远排序；坐标仅在你手机本地计算，绝不上传网络。</div>
+        <div class="loc-anchors" id="near-anchors"><span class="sw-lbl">没开定位？点你现在位置：</span></div>
+      </div>
+
+      <div class="switch">
+        <span class="sw-lbl">筛选：</span>
+        <button class="pill active" data-nfilter="all" type="button">全部（26）</button>
+        <button class="pill" data-nfilter="food" type="button">吃饭餐厅（18）</button>
+        <button class="pill" data-nfilter="gift" type="button">特产老字号（8）</button>
+        <button class="pill" data-nfilter="fast" type="button">不排队兜底</button>
+      </div>
+
+      <div class="grid-2" id="near-grid"></div>
+      <div class="local-hint" style="margin-top:10px;">注：距离为直线距离（±300m 内误差），实际步行/打车路线请点「百度导航 ↗」；人均与排队为常规参考，以门店实时为准。</div>
     </section>
 
     <!-- FRIDAY -->
@@ -1021,7 +1083,7 @@
       </div>
       <div class="switch">
         <span class="sw-lbl">按区域筛选（已标注真实排队时间）：</span>
-        <button class="pill active" data-food="all">全部（15 家）</button>
+        <button class="pill active" data-food="all">全部（18 家）</button>
         <button class="pill" data-food="gongshu">海外海/拱墅/运河</button>
         <button class="pill" data-food="wulin">湖滨/in77/延安路</button>
         <button class="pill" data-food="monline">之江/西溪/周一</button>
@@ -1148,6 +1210,30 @@
           <div class="dish-row"><span class="dish-lbl">2岁半</span><span class="dish kid">软烂清淡面</span></div>
           <p class="fc-note">40 年老店，<strong>只做早午市，13:30 左右收摊！</strong>桌位极少，排队久直接换旁边运河上街。</p>
           <div class="actions"><a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E8%80%81%E6%A1%A5%E5%A4%B4%E9%9D%A2%E9%A6%86%20%E5%B0%8F%E6%B2%B3%E7%9B%B4%E8%A1%97" href="https://api.map.baidu.com/place/search?query=%E8%80%81%E6%A1%A5%E5%A4%B4%E9%9D%A2%E9%A6%86%20%E5%B0%8F%E6%B2%B3%E7%9B%B4%E8%A1%97&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">导航老桥头 ↗</a></div>
+        </div>
+
+        <div class="food-card" data-area="wulin">
+          <div class="fc-top"><div><div class="fc-name">外婆家（武林国大城市广场店）</div><div class="fc-loc">武林广场旁 · 亲子 5 星 · <strong>人均 ¥60–80</strong></div></div><span class="badge b-green">母婴室齐</span></div>
+          <div class="dish-row"><span class="dish-lbl">特色招牌</span><span class="dish">外婆茶香鸡</span><span class="dish">麻婆豆腐</span><span class="dish">蒜蓉粉丝虾</span></div>
+          <div class="dish-row"><span class="dish-lbl">2岁半</span><span class="dish kid">外婆红烧肉</span><span class="dish kid">糖醋里脊</span></div>
+          <p class="fc-note">商场明亮有儿童椅和母婴室，排队可逛国大，对 2 岁半极其友好！</p>
+          <div class="actions"><a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E5%A4%96%E5%A9%86%E5%AE%B6%20%E5%9B%BD%E5%A4%A7%E5%9F%8E%E5%B8%82%E5%B9%BF%E5%9C%BA" href="https://api.map.baidu.com/place/search?query=%E5%A4%96%E5%A9%86%E5%AE%B6%20%E5%9B%BD%E5%A4%A7%E5%9F%8E%E5%B8%82%E5%B9%BF%E5%9C%BA&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">百度导航 ↗</a></div>
+        </div>
+
+        <div class="food-card" data-area="wulin">
+          <div class="fc-top"><div><div class="fc-name">金牌外婆家（杭州大厦 D 座）</div><div class="fc-loc">武林喷泉旁 · <strong>人均 ¥120–150</strong></div></div><span class="badge b-green">排队较少</span></div>
+          <div class="dish-row"><span class="dish-lbl">特色招牌</span><span class="dish">升级红烧肉</span><span class="dish">茶香鸡</span><span class="dish">蒜蓉粉丝虾</span></div>
+          <div class="dish-row"><span class="dish-lbl">2岁半</span><span class="dish kid">清淡蒸菜</span><span class="dish kid">宝宝椅齐</span></div>
+          <p class="fc-note">看完武林喷泉直接进商场暖气吃，比街边小馆宽敞舒服。</p>
+          <div class="actions"><a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E9%87%91%E7%89%8C%E5%A4%96%E5%A9%86%E5%AE%B6%20%E6%9D%AD%E5%B7%9E%E5%A4%A7%E5%8E%A6" href="https://api.map.baidu.com/place/search?query=%E9%87%91%E7%89%8C%E5%A4%96%E5%A9%86%E5%AE%B6%20%E6%9D%AD%E5%B7%9E%E5%A4%A7%E5%8E%A6&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">百度导航 ↗</a></div>
+        </div>
+
+        <div class="food-card" data-area="wulin">
+          <div class="fc-top"><div><div class="fc-name">福缘居（必吃榜老馆子）</div><div class="fc-loc">河坊街/上城区 · <strong>人均 ¥100–120</strong></div></div><span class="badge b-red">推车慎选</span></div>
+          <div class="dish-row"><span class="dish-lbl">特色招牌</span><span class="dish">脆皮大肠</span><span class="dish">油淋鸡</span><span class="dish">蛋黄南瓜</span></div>
+          <div class="dish-row"><span class="dish-lbl">2岁半</span><span class="dish kid">糖醋里脊</span></div>
+          <p class="fc-note">味道极佳但座位挤、饭点常排 1–2h，推婴儿车不太方便，适合错峰或大人想解馋时选。</p>
+          <div class="actions"><a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E7%A6%8F%E7%BC%98%E5%B1%85%20%E6%B2%B3%E5%9D%8A%E8%A1%97" href="https://api.map.baidu.com/place/search?query=%E7%A6%8F%E7%BC%98%E5%B1%85%20%E6%B2%B3%E5%9D%8A%E8%A1%97&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">百度导航 ↗</a></div>
         </div>
       </div>
     </section>
@@ -1359,7 +1445,7 @@
   </main>
 
   <footer class="foot">
-    <span>最后同步：2026-12-25 06:24 · 车程按上塘路 333 号海外海估算 · 排队时间与人均为常规参考，以门店实时为准。</span>
+    <span>最后同步：2026-12-25 06:32 · 车程按上塘路 333 号海外海估算 · 排队时间与人均为常规参考，以门店实时为准。</span>
     <span>彩蛋备选：烂苹果乐园《WA!恐龙》 / 湘湖长乔极地海洋公园</span>
   </footer>
 </div>
@@ -1557,6 +1643,154 @@
   });
 
   sync();
+
+  // --- Real-time Geolocation Nearby Recommender (100% local in browser) ---
+  const HZ_SPOTS = [{"id": "lt", "name": "老头儿油爆虾（胜利河店）", "type": "food", "fast": false, "lat": 30.29722, "lng": 120.14439, "price": "人均 ¥85–110", "queue": "高峰 1–2h", "tags": "油爆河虾 · 干炸带鱼 · 卤鸭", "kid": "腐皮青菜 · 米饭 · 蒸蛋", "note": "周日晚已定，17:30 先打电话/线上取号", "q": "%E8%80%81%E5%A4%B4%E5%84%BF%E6%B2%B9%E7%88%86%E8%99%BE%E8%83%9C%E5%88%A9%E6%B2%B3%E7%BE%8E%E9%A3%9F%E8%A1%97%E5%BA%97", "url": "https://api.map.baidu.com/place/search?query=%E8%80%81%E5%A4%B4%E5%84%BF%E6%B2%B9%E7%88%86%E8%99%BE%E8%83%9C%E5%88%A9%E6%B2%B3%E7%BE%8E%E9%A3%9F%E8%A1%97%E5%BA%97&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip"}, {"id": "xzj", "name": "新周记（沈塘桥/湖墅南路）", "type": "food", "fast": false, "lat": 30.28421, "lng": 120.14208, "price": "人均 ¥80–95", "queue": "高峰 1–2h", "tags": "豉油虾 · 东坡肉 · 糖醋里脊", "kid": "芝士焗南瓜 · 鳕鱼杨梅虾球 · 宋嫂鱼羹", "note": "建议 11:00 前 / 17:00 前到或远程取号", "q": "%E6%96%B0%E5%91%A8%E8%AE%B0%20%E6%B2%88%E5%A1%98%E6%A1%A5", "url": "https://api.map.baidu.com/place/search?query=%E6%96%B0%E5%91%A8%E8%AE%B0%20%E6%B2%88%E5%A1%98%E6%A1%A5&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip"}, {"id": "yhl", "name": "韵河楼·精致本帮菜（大兜路）", "type": "food", "fast": true, "lat": 30.3055, "lng": 120.13717, "price": "人均 ¥250–280", "queue": "排队较少", "tags": "干烧鲫鱼 · 牛腩土豆 · 蒜香骨", "kid": "外婆红烧肉拌饭 · 桂花蜜藕", "note": "偏精致聚餐档次，座位宽推车友好", "q": "%E9%9F%B5%E6%B2%B3%E6%A5%BC%20%E5%A4%A7%E5%85%9C%E8%B7%AF", "url": "https://api.map.baidu.com/place/search?query=%E9%9F%B5%E6%B2%B3%E6%A5%BC%20%E5%A4%A7%E5%85%9C%E8%B7%AF&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip"}, {"id": "jny", "name": "江南驿（大兜路运河店）", "type": "food", "fast": true, "lat": 30.3078, "lng": 120.13606, "price": "人均 ¥100–130", "queue": "17:00免排", "tags": "椒麻鸡(辣) · 湖蟹炒年糕 · 熟醉虾", "kid": "荔枝鳕鱼虾球(无刺) · 手工豆腐", "note": "17:00 刚开餐基本不用排", "q": "%E6%B1%9F%E5%8D%97%E9%A9%BF%20%E5%A4%A7%E5%85%9C%E8%B7%AF142%E5%8F%B7", "url": "https://api.map.baidu.com/place/search?query=%E6%B1%9F%E5%8D%97%E9%A9%BF%20%E5%A4%A7%E5%85%9C%E8%B7%AF142%E5%8F%B7&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip"}, {"id": "swx", "name": "食为鲜酒家（湖墅南路一带）", "type": "food", "fast": false, "lat": 30.28881, "lng": 120.14278, "price": "人均 ¥100–150", "queue": "高峰 30–60m", "tags": "黄鱼烧年糕 · 炝腰花 · 杭州卷鸡", "kid": "葱油笋壳鱼 · 蒸蛋 · 豆腐羹", "note": "小馆桌少早到，点前搜实时位置", "q": "%E9%A3%9F%E4%B8%BA%E9%B2%9C%E9%85%92%E5%AE%B6%20%E6%B9%96%E5%A2%85%E5%8D%97%E8%B7%AF", "url": "https://api.map.baidu.com/place/search?query=%E9%A3%9F%E4%B8%BA%E9%B2%9C%E9%85%92%E5%AE%B6%20%E6%B9%96%E5%A2%85%E5%8D%97%E8%B7%AF&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip"}, {"id": "fxm", "name": "复兴面王（河东路店）", "type": "food", "fast": false, "lat": 30.29442, "lng": 120.1488, "price": "人均 ¥30–50", "queue": "高峰 30–60m", "tags": "猪肝/腰花拌川 · 番茄鸡蛋拌川 · 小笼", "kid": "片儿川（煮烂少盐）", "note": "米其林必比登，下午 14–16 点免排", "q": "%E5%A4%8D%E5%85%B4%E9%9D%A2%E7%8E%8B%20%E6%B2%B3%E4%B8%9C%E8%B7%AF", "url": "https://api.map.baidu.com/place/search?query=%E5%A4%8D%E5%85%B4%E9%9D%A2%E7%8E%8B%20%E6%B2%B3%E4%B8%9C%E8%B7%AF&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip"}, {"id": "xbl_wh", "name": "新白鹿（西湖文化广场银泰 5F）", "type": "food", "fast": false, "lat": 30.28404, "lng": 120.15502, "price": "人均 ¥50–70", "queue": "高峰 30–60m", "tags": "蛋黄鸡翅 · 酱烤活鲈鱼 · 糖醋排骨", "kid": "石锅西施豆腐 · 牛肉羹 · 蒸水蛋", "note": "距科技馆/自然博物院 200m", "q": "%E6%96%B0%E7%99%BD%E9%B9%BF%20%E8%A5%BF%E6%B9%96%E6%96%87%E5%8C%96%E5%B9%BF%E5%9C%BA", "url": "https://api.map.baidu.com/place/search?query=%E6%96%B0%E7%99%BD%E9%B9%BF%20%E8%A5%BF%E6%B9%96%E6%96%87%E5%8C%96%E5%B9%BF%E5%9C%BA&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip"}, {"id": "ttjm", "name": "运河上街 · 天天见面等", "type": "food", "fast": true, "lat": 30.3236, "lng": 120.13496, "price": "人均 ¥35–50", "queue": "基本不排", "tags": "肉丝拌川 · 猪肝面 · 白切鸡 · 熟醉虾", "kid": "杭三鲜 · 清淡面/糖醋里脊", "note": "商场母婴室齐、空调足，带娃兜底", "q": "%E8%BF%90%E6%B2%B3%E4%B8%8A%E8%A1%97%E8%B4%AD%E7%89%A9%E4%B8%AD%E5%BF%83", "url": "https://api.map.baidu.com/place/search?query=%E8%BF%90%E6%B2%B3%E4%B8%8A%E8%A1%97%E8%B4%AD%E7%89%A9%E4%B8%AD%E5%BF%83&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip"}, {"id": "lqt", "name": "老桥头面馆（小河直街）", "type": "food", "fast": false, "lat": 30.31058, "lng": 120.12273, "price": "人均 ¥30–50", "queue": "13:30收摊", "tags": "虾爆鳝面 · 双拼大排面", "kid": "软烂清淡面", "note": "只做早午市，13:30 收摊！", "q": "%E8%80%81%E6%A1%A5%E5%A4%B4%E9%9D%A2%E9%A6%86%20%E5%B0%8F%E6%B2%B3%E7%9B%B4%E8%A1%97", "url": "https://api.map.baidu.com/place/search?query=%E8%80%81%E6%A1%A5%E5%A4%B4%E9%9D%A2%E9%A6%86%20%E5%B0%8F%E6%B2%B3%E7%9B%B4%E8%A1%97&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip"}, {"id": "wpj_gd", "name": "外婆家（武林国大城市广场店）", "type": "food", "fast": true, "lat": 30.27414, "lng": 120.15893, "price": "人均 ¥60–80", "queue": "线上取号", "tags": "外婆茶香鸡 · 麻婆豆腐 · 蒜蓉粉丝虾", "kid": "外婆红烧肉 · 糖醋里脊", "note": "亲子 5 星！儿童椅/母婴室齐，排队可逛商场", "q": "%E5%A4%96%E5%A9%86%E5%AE%B6%20%E5%9B%BD%E5%A4%A7%E5%9F%8E%E5%B8%82%E5%B9%BF%E5%9C%BA", "url": "https://api.map.baidu.com/place/search?query=%E5%A4%96%E5%A9%86%E5%AE%B6%20%E5%9B%BD%E5%A4%A7%E5%9F%8E%E5%B8%82%E5%B9%BF%E5%9C%BA&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip"}, {"id": "jpwpj", "name": "金牌外婆家（杭州大厦 D 座）", "type": "food", "fast": true, "lat": 30.27614, "lng": 120.15853, "price": "人均 ¥120–150", "queue": "排队较少", "tags": "精致红烧肉 · 茶香鸡 · 蒜蓉粉丝虾", "kid": "清淡蒸菜 · 宝宝椅齐", "note": "武林喷泉旁，环境更宽敞舒服", "q": "%E9%87%91%E7%89%8C%E5%A4%96%E5%A9%86%E5%AE%B6%20%E6%9D%AD%E5%B7%9E%E5%A4%A7%E5%8E%A6", "url": "https://api.map.baidu.com/place/search?query=%E9%87%91%E7%89%8C%E5%A4%96%E5%A9%86%E5%AE%B6%20%E6%9D%AD%E5%B7%9E%E5%A4%A7%E5%8E%A6&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip"}, {"id": "ntl_wl", "name": "弄堂里（武林商圈 / in77）", "type": "food", "fast": false, "lat": 30.27595, "lng": 120.16254, "price": "人均 ¥70–90", "queue": "线上取号", "tags": "弄堂里卤鸡爪 · 梭子蟹炒年糕 · 麻糍", "kid": "糖醋里脊 · 蛋黄鸡翅 · 南瓜", "note": "老底子市井风，上菜快", "q": "%E5%BC%84%E5%A0%82%E9%87%8C%20%E6%AD%A6%E6%9E%97%E9%93%B6%E6%B3%B0", "url": "https://api.map.baidu.com/place/search?query=%E5%BC%84%E5%A0%82%E9%87%8C%20%E6%AD%A6%E6%9E%97%E9%93%B6%E6%B3%B0&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip"}, {"id": "fyj", "name": "福缘居（河坊街/上城区必吃榜）", "type": "food", "fast": false, "lat": 30.24656, "lng": 120.16786, "price": "人均 ¥100–120", "queue": "高峰 1–2h", "tags": "脆皮大肠 · 油淋鸡 · 蛋黄南瓜", "kid": "糖醋里脊（座位较挤慎推车）", "note": "口味极佳但店挤排队久，推车慎选", "q": "%E7%A6%8F%E7%BC%98%E5%B1%85%20%E6%B2%B3%E5%9D%8A%E8%A1%97", "url": "https://api.map.baidu.com/place/search?query=%E7%A6%8F%E7%BC%98%E5%B1%85%20%E6%B2%B3%E5%9D%8A%E8%A1%97&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip"}, {"id": "hzjj", "name": "杭州酒家（延安路总店）", "type": "food", "fast": false, "lat": 30.25505, "lng": 120.16074, "price": "人均 ¥90–120", "queue": "高峰 1–2h", "tags": "果木叫花鸡 · 芝士闷骚南瓜 · 熏鱼", "kid": "龙井虾仁 · 宋嫂鱼羹 · 汤包", "note": "11:00 前取午号，晚号 16:00–16:30", "q": "%E6%9D%AD%E5%B7%9E%E9%85%92%E5%AE%B6%E5%BB%B6%E5%AE%89%E8%B7%AF%E6%80%BB%E5%BA%97", "url": "https://api.map.baidu.com/place/search?query=%E6%9D%AD%E5%B7%9E%E9%85%92%E5%AE%B6%E5%BB%B6%E5%AE%89%E8%B7%AF%E6%80%BB%E5%BA%97&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip"}, {"id": "kyg", "name": "奎元馆（解放路总店）", "type": "food", "fast": true, "lat": 30.25066, "lng": 120.16656, "price": "人均 ¥50–65", "queue": "翻台极快", "tags": "虾爆鳝面 · 黄鱼面 · 杭式熏鱼", "kid": "片儿川（煮烂少盐）", "note": "一楼散客多，杭州酒家排久就转这儿", "q": "%E5%A5%8E%E5%85%83%E9%A6%86%E8%A7%A3%E6%94%BE%E8%B7%AF%E6%80%BB%E5%BA%97", "url": "https://api.map.baidu.com/place/search?query=%E5%A5%8E%E5%85%83%E9%A6%86%E8%A7%A3%E6%94%BE%E8%B7%AF%E6%80%BB%E5%BA%97&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip"}, {"id": "lc_in77", "name": "绿茶 / 新白鹿（湖滨银泰 in77）", "type": "food", "fast": false, "lat": 30.25755, "lng": 120.15953, "price": "人均 ¥50–80", "queue": "线上取号", "tags": "绿茶烤鸡 · 葱香烤肉 · 蛋黄鸡翅", "kid": "面包诱惑 · 粉丝裹虾", "note": "11:00 开门进或提前 1h 手机取号", "q": "%E6%96%B0%E7%99%BD%E9%B9%BF%20in77%20C%E5%8C%BA", "url": "https://api.map.baidu.com/place/search?query=%E6%96%B0%E7%99%BD%E9%B9%BF%20in77%20C%E5%8C%BA&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip"}, {"id": "zjyt", "name": "之江银泰 / 之江金街商圈", "type": "food", "fast": true, "lat": 30.16408, "lng": 120.09971, "price": "人均 ¥70–110", "queue": "排队较少", "tags": "茶香鸡 · 外婆红烧肉 · 蛋黄鸡翅", "kid": "馆内轻食简餐 · 糖醋里脊", "note": "周日下午逛之江文化中心顺路吃", "q": "%E4%B9%8B%E6%B1%9F%E9%93%B6%E6%B3%B0%E7%99%BE%E8%B4%A7", "url": "https://api.map.baidu.com/place/search?query=%E4%B9%8B%E6%B1%9F%E9%93%B6%E6%B3%B0%E7%99%BE%E8%B4%A7&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip"}, {"id": "xxtt", "name": "西溪天堂商业街", "type": "food", "fast": true, "lat": 30.26977, "lng": 120.08228, "price": "人均 ¥80–150", "queue": "周一短排", "tags": "钱江大白条 · 蜜汁火方 · 叫花鸡", "kid": "干净母婴室 · 儿童椅齐", "note": "周一 A 线午饭首选，12:15 回酒店", "q": "%E8%A5%BF%E6%BA%AA%E5%A4%A9%E5%A0%82%E5%95%86%E4%B8%9A%E8%A1%97", "url": "https://api.map.baidu.com/place/search?query=%E8%A5%BF%E6%BA%AA%E5%A4%A9%E5%A0%82%E5%95%86%E4%B8%9A%E8%A1%97&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip"}, {"id": "zwg", "name": "知味观（仁和路湖滨总店）", "type": "gift", "fast": true, "lat": 30.25875, "lng": 120.15923, "price": "小吃 ¥20–45", "queue": "07:30 窗口", "tags": "鲜肉榨菜月饼 · 定胜糕 · 条头糕 · 小笼", "kid": "虾仁小馄饨 · 鲜肉小笼", "note": "鲜货 1–3 天保质期，建议周一买回青岛", "q": "%E7%9F%A5%E5%91%B3%E8%A7%82%E4%BB%81%E5%92%8C%E8%B7%AF83%E5%8F%B7", "url": "https://api.map.baidu.com/place/search?query=%E7%9F%A5%E5%91%B3%E8%A7%82%E4%BB%81%E5%92%8C%E8%B7%AF83%E5%8F%B7&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip"}, {"id": "nshj", "name": "南宋胡记（in77 D区 1F）", "type": "gift", "fast": true, "lat": 30.25585, "lng": 120.15873, "price": "伴手礼 ¥30–80", "queue": "随买随走", "tags": "荷花酥 · 龙井茶酥 · 桂花绿豆糕", "kid": "独立小包装 7–15 天送人", "note": "就在知味观旁边，送同事朋友好看", "q": "%E5%8D%97%E5%AE%8B%E8%83%A1%E8%AE%B0%E6%B9%96%E6%BB%A8in77", "url": "https://api.map.baidu.com/place/search?query=%E5%8D%97%E5%AE%8B%E8%83%A1%E8%AE%B0%E6%B9%96%E6%BB%A8in77&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip"}, {"id": "lzh", "name": "卢正浩龙井（龙游路 43 号）", "type": "gift", "fast": true, "lat": 30.26985, "lng": 120.16034, "price": "茶叶丰俭由人", "queue": "随买随走", "tags": "西湖龙井直营老字号", "kid": "07:30–23:59", "note": "认准直营店，别在路边买散茶", "q": "%E5%8D%A2%E6%AD%A3%E6%B5%A9%E9%BE%99%E6%B8%B8%E8%B7%AF43%E5%8F%B7", "url": "https://api.map.baidu.com/place/search?query=%E5%8D%A2%E6%AD%A3%E6%B5%A9%E9%BE%99%E6%B8%B8%E8%B7%AF43%E5%8F%B7&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip"}, {"id": "wl_zb", "name": "万隆火腿庄（中山北路 112 号）", "type": "gift", "fast": true, "lat": 30.27155, "lng": 120.16364, "price": "酱货/火腿", "queue": "随买随走", "tags": "真空酱鸭 · 金华火腿 · 酱肉香肠", "kid": "离海外海近，买真空装托运", "note": "比河坊街总店更顺路！", "q": "%E4%B8%87%E9%9A%86%E7%81%AB%E8%85%BF%E5%BA%84%20%E4%B8%AD%E5%B1%B1%E5%8C%97%E8%B7%AF112%E5%8F%B7", "url": "https://api.map.baidu.com/place/search?query=%E4%B8%87%E9%9A%86%E7%81%AB%E8%85%BF%E5%BA%84%20%E4%B8%AD%E5%B1%B1%E5%8C%97%E8%B7%AF112%E5%8F%B7&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip"}, {"id": "wl_hf", "name": "万隆火腿庄总店（中山中路 79）", "type": "gift", "fast": true, "lat": 30.24286, "lng": 120.16656, "price": "酱货/火腿", "queue": "随买随走", "tags": "真空酱鸭 · 金华火腿", "kid": "河坊街一站线起点", "note": "逛河坊街顺手买真空装", "q": "%E4%B8%87%E9%9A%86%E7%81%AB%E8%85%BF%E5%BA%84%20%E4%B8%AD%E5%B1%B1%E4%B8%AD%E8%B7%AF79%E5%8F%B7", "url": "https://api.map.baidu.com/place/search?query=%E4%B8%87%E9%9A%86%E7%81%AB%E8%85%BF%E5%BA%84%20%E4%B8%AD%E5%B1%B1%E4%B8%AD%E8%B7%AF79%E5%8F%B7&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip"}, {"id": "wjjy", "name": "文娟酱鸭（察院前巷）", "type": "gift", "fast": false, "lat": 30.23586, "lng": 120.16585, "price": "酱鸭时价", "queue": "12月旺季早去", "tags": "杭城酱鸭顶流 · 冬季酱货", "kid": "问能否真空封装再托运", "note": "11 月–春节前最火，白天营业", "q": "%E6%96%87%E5%A8%9F%E9%85%B1%E9%B8%AD%20%E5%AF%9F%E9%99%A2%E5%89%8D%E5%B7%B7", "url": "https://api.map.baidu.com/place/search?query=%E6%96%87%E5%A8%9F%E9%85%B1%E9%B8%AD%20%E5%AF%9F%E9%99%A2%E5%89%8D%E5%B7%B7&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip"}, {"id": "wxj", "name": "王星记扇庄（河坊街 200 号）", "type": "gift", "fast": true, "lat": 30.24276, "lng": 120.16445, "price": "非遗杭扇", "queue": "随买随走", "tags": "黑纸扇 · 檀香扇 · 工艺折扇", "kid": "国家级非遗伴手礼", "note": "与张小泉紧挨着，09:00–22:00", "q": "%E7%8E%8B%E6%98%9F%E8%AE%B0%E6%89%87%E5%BA%84%E6%B2%B3%E5%9D%8A%E8%A1%97", "url": "https://api.map.baidu.com/place/search?query=%E7%8E%8B%E6%98%9F%E8%AE%B0%E6%89%87%E5%BA%84%E6%B2%B3%E5%9D%8A%E8%A1%97&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip"}, {"id": "zxq", "name": "张小泉 & 万事利（河坊街 180/137）", "type": "gift", "fast": true, "lat": 30.24326, "lng": 120.16475, "price": "剪刀/丝绸", "queue": "剪刀必托运", "tags": "杭剪 · 桑蚕丝绸围巾", "kid": "严禁剪刀随身登机！", "note": "一站买齐非遗杭剪与国礼丝绸", "q": "%E5%BC%A0%E5%B0%8F%E6%B3%89%E6%B2%B3%E5%9D%8A%E8%A1%97180%E5%8F%B7", "url": "https://api.map.baidu.com/place/search?query=%E5%BC%A0%E5%B0%8F%E6%B3%89%E6%B2%B3%E5%9D%8A%E8%A1%97180%E5%8F%B7&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip"}];
+  const HZ_ANCHORS = [{"label": "海外海酒店", "lat": 30.30842, "lng": 120.14569}, {"label": "西湖文化广场", "lat": 30.28404, "lng": 120.15502}, {"label": "武林广场", "lat": 30.27595, "lng": 120.16254}, {"label": "湖滨 in77", "lat": 30.25755, "lng": 120.15953}, {"label": "河坊街", "lat": 30.24306, "lng": 120.16375}, {"label": "桥西/运河", "lat": 30.3207, "lng": 120.13466}, {"label": "之江文化中心", "lat": 30.16248, "lng": 120.098}, {"label": "西溪湿地", "lat": 30.26977, "lng": 120.08228}];
+  let curPos = null; // {lat, lng, label, isGps}
+  let nfilter = 'all';
+
+  function haversineKm(lat1, lng1, lat2, lng2){
+    const R = 6371;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLng = (lng2 - lng1) * Math.PI / 180;
+    const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLng/2)**2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  }
+  function fmtDist(km){
+    if (km == null) return '';
+    return km < 1 ? (Math.round(km * 1000) + ' m') : (km.toFixed(1) + ' km');
+  }
+  function bindBaiduLink(a){
+    a.addEventListener('click', (e) => {
+      const ua = navigator.userAgent || '';
+      if (/MicroMessenger/i.test(ua)) return;
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+      const isAndroid = /Android/i.test(ua);
+      if (!isIOS && !isAndroid) return;
+      e.preventDefault();
+      const q = a.dataset.bdQ;
+      const webUrl = a.href;
+      const scheme = (isIOS ? 'baidumap://' : 'bdapp://') + 'map/place/search?query=' + q + '&region=%E6%9D%AD%E5%B7%9E&src=webapp.hz.trip';
+      let left = false;
+      document.addEventListener('visibilitychange', () => { left = true; }, { once: true });
+      window.location.href = scheme;
+      setTimeout(() => { if (!left) window.location.href = webUrl; }, 1200);
+    });
+  }
+  function renderNearby(){
+    const grid = document.getElementById('near-grid');
+    const mini = document.getElementById('ov-near-list');
+    const stOv = document.getElementById('ov-loc-status');
+    const stNr = document.getElementById('near-loc-status');
+    const ref = curPos || { lat: HZ_ANCHORS[0].lat, lng: HZ_ANCHORS[0].lng, label: HZ_ANCHORS[0].label + '（默认参考点）', isGps: false };
+    const ranked = HZ_SPOTS.map(s => ({ ...s, km: haversineKm(ref.lat, ref.lng, s.lat, s.lng) }))
+      .sort((a, b) => a.km - b.km);
+
+    if (stOv) stOv.textContent = curPos
+      ? (curPos.isGps ? '✅ 已实时定位：按距你当前位置由近到远排序（本地计算不上传）' : '📍 当前参考：' + curPos.label + '（可点右侧切换实时定位）')
+      : '默认按「海外海大酒店」展示附近店铺；点「开启定位排序」即可按你实时位置推荐。';
+    if (stNr) stNr.textContent = curPos
+      ? (curPos.isGps ? '✅ 已获取实时定位（坐标仅在手机本地算距离，不上传）' : '📍 当前按「' + curPos.label + '」排序；也可点右上角切回实时 GPS。')
+      : '当前默认按「海外海大酒店」排；点「重新获取我的定位」允许后按你的实时位置排。';
+
+    if (mini) {
+      const top = ranked.slice(0, 4);
+      mini.innerHTML = '';
+      top.forEach(s => {
+        const row = document.createElement('div');
+        row.className = 'near-mini-row';
+        const badgeCls = s.km <= 1.5 ? 'dist-badge' : 'dist-badge far';
+        row.innerHTML = `<div class="near-mini-l"><div class="near-mini-n">${s.type === 'gift' ? '🎁 ' : '🍜 '}${s.name}</div><div class="near-mini-m">${s.price} · ${s.queue}</div></div><span class="${badgeCls}">距 ${fmtDist(s.km)}</span><a class="btn nav" style="padding:5px 9px;font-size:11.5px;" target="_blank" rel="noopener" data-bd-q="${s.q}" href="${s.url}">导航</a>`;
+        bindBaiduLink(row.querySelector('a'));
+        mini.appendChild(row);
+      });
+    }
+
+    if (grid) {
+      const list = ranked.filter(s => nfilter === 'all' || (nfilter === 'fast' ? s.fast : s.type === nfilter));
+      grid.innerHTML = '';
+      list.forEach(s => {
+        const card = document.createElement('div');
+        card.className = 'food-card';
+        const badgeCls = s.km <= 1.5 ? 'dist-badge' : 'dist-badge far';
+        const typeLbl = s.type === 'gift' ? '特产' : '餐厅';
+        card.innerHTML = `
+          <div class="fc-top">
+            <div><div class="fc-name">${s.name}</div><div class="fc-loc">${typeLbl} · <strong>${s.price}</strong> · ${s.queue}</div></div>
+            <span class="${badgeCls}">距 ${fmtDist(s.km)}</span>
+          </div>
+          <div class="dish-row"><span class="dish-lbl">${s.type === 'gift' ? '必买' : '招牌'}</span><span class="dish">${s.tags}</span></div>
+          <div class="dish-row"><span class="dish-lbl">${s.type === 'gift' ? '提醒' : '2岁半'}</span><span class="dish kid">${s.kid}</span></div>
+          <p class="fc-note">${s.note}</p>
+          <div class="actions"><a class="btn nav" target="_blank" rel="noopener" data-bd-q="${s.q}" href="${s.url}">百度导航 ↗</a></div>
+        `;
+        bindBaiduLink(card.querySelector('a'));
+        grid.appendChild(card);
+      });
+    }
+  }
+
+  function requestGps(silent){
+    if (!navigator.geolocation) {
+      if (!silent) showToast('浏览器不支持定位，请手动选片区');
+      return;
+    }
+    if (!silent) showToast('正在获取实时定位…');
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const { latitude, longitude } = pos.coords;
+        // Sanity check: only auto-highlight distance if reasonably near Hangzhou/East China
+        curPos = { lat: latitude, lng: longitude, label: '实时定位', isGps: true };
+        document.querySelectorAll('[data-anchor]').forEach(x => x.classList.remove('active'));
+        const dHz = haversineKm(latitude, longitude, 30.2736, 120.1672);
+        if (dHz > 80) {
+          // User is still in Qingdao/on the way — show real distance AND helpful hint
+          renderNearby();
+          const stOv = document.getElementById('ov-loc-status');
+          const stNr = document.getElementById('near-loc-status');
+          const msg = '📍 检测到你目前距杭州约 ' + Math.round(dHz) + ' km（落地杭州后再刷新即可按身边排，当前先看相对距离）';
+          if (stOv) stOv.textContent = msg;
+          if (stNr) stNr.textContent = msg;
+        } else {
+          renderNearby();
+          if (!silent) showToast('已按实时定位排序！');
+        }
+      },
+      () => {
+        if (!silent) showToast('未开启定位权限，请点下方片区按钮');
+      },
+      { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 }
+    );
+  }
+
+  const ancWrap = document.getElementById('near-anchors');
+  if (ancWrap) {
+    HZ_ANCHORS.forEach((a, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pill' + (idx === 0 ? ' active' : '');
+      btn.dataset.anchor = a.label;
+      btn.textContent = a.label;
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-anchor]').forEach(x => x.classList.toggle('active', x === btn));
+        curPos = { lat: a.lat, lng: a.lng, label: a.label, isGps: false };
+        renderNearby();
+        showToast('已按「' + a.label + '」排序');
+      });
+      ancWrap.appendChild(btn);
+    });
+  }
+  document.querySelectorAll('[data-nfilter]').forEach(b => b.addEventListener('click', () => {
+    nfilter = b.dataset.nfilter;
+    document.querySelectorAll('[data-nfilter]').forEach(x => x.classList.toggle('active', x === b));
+    renderNearby();
+  }));
+  const bOv = document.getElementById('btn-loc-ov'), bNr = document.getElementById('btn-loc-near');
+  if (bOv) bOv.addEventListener('click', () => requestGps(false));
+  if (bNr) bNr.addEventListener('click', () => requestGps(false));
+  renderNearby();
+  requestGps(true); // Try silently on load (shows browser prompt only if undecided)
 })();
 </script>
 </body>

@@ -282,6 +282,33 @@
   }
   .mom-cell strong { color: var(--hz-purple); display: block; margin-bottom: 2px; }
 
+  /* Weather strip */
+  .wx-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+  @media (max-width: 640px) { .wx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .wx-cell {
+    background: var(--hz-blue-bg);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .wx-cell.cold { background: var(--hz-soft); }
+  .wx-cell strong { color: var(--hz-blue); display: block; margin-bottom: 2px; }
+  .wx-cell.cold strong { color: var(--hz-ink); }
+  .wx-note {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--hz-amber-bg);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
   /* Day Banner */
   .banner {
     background: var(--hz-card);
@@ -521,10 +548,10 @@
       <span class="age-pill">适合 2 岁半男宝</span>
     </div>
     <div class="hero-chips">
-      <span class="chip">去程 12/25 07:00 青岛飞杭州</span>
-      <span class="chip hi">回程 12/28 17:00 SC4772 · 13:30 出发</span>
+      <span class="chip">去程 12/25 MU5537 · 07:15 胶东 → 09:05 萧山 T4</span>
+      <span class="chip hi">回程 12/28 17:00 SC4772 · T3 · 13:30 出发</span>
       <span class="chip">12/27 晚老头儿油爆虾</span>
-      <span class="chip">同步：12/24 15:00</span>
+      <span class="chip">同步：12/24 17:53</span>
     </div>
     <div class="wx-tip">
       小提示：每个景点和餐厅都配了「高德导航」与「复制地址」。微信里打开时，点右上角 <strong>··· → 在浏览器打开</strong>，跳转导航最顺畅。
@@ -549,9 +576,10 @@
         <button class="day-card" data-jump="fri">
           <div class="dc-top"><span class="dc-date">周五 12/25</span><span class="badge b-purple">白天三人 → 晚爸单飞</span></div>
           <div class="dc-theme">西湖轻启蒙 + 武林喷泉夜</div>
-          <div class="dc-line"><span class="dc-k">上午</span><span>07:00 飞杭州 · 酒店存行李</span></div>
+          <div class="dc-line"><span class="dc-k">上午</span><span>MU5537 07:15 飞萧山 T4 · 存行李</span></div>
           <div class="dc-line"><span class="dc-k">中午</span><span>杭州酒家 → 湖滨二公园看船</span></div>
           <div class="dc-line"><span class="dc-k">晚上</span><span>新周记 + 武林喷泉 19:30</span></div>
+          <div class="dc-line"><span class="dc-k">天气</span><span>5～10℃ 多云转晴 · 北风大</span></div>
           <span class="dc-go">看详细路线与导航 →</span>
         </button>
 
@@ -561,6 +589,7 @@
           <div class="dc-line"><span class="dc-k">上午</span><span>浙江省科技馆（1F–2F）</span></div>
           <div class="dc-line"><span class="dc-k">午后</span><span>酒店午休 60–90 分钟</span></div>
           <div class="dc-line"><span class="dc-k">下午</span><span>之江图书馆 / 运河博物馆</span></div>
+          <div class="dc-line"><span class="dc-k">天气</span><span>-2～5℃ 有薄冰 · 室内避冷</span></div>
           <span class="dc-go">看详细路线与导航 →</span>
         </button>
 
@@ -570,6 +599,7 @@
           <div class="dc-line"><span class="dc-k">上午</span><span>浙江自然博物院杭州馆</span></div>
           <div class="dc-line"><span class="dc-k">下午</span><span>午睡 · 补去运河馆或之江馆</span></div>
           <div class="dc-line"><span class="dc-k">18:15</span><span>老头儿油爆虾（步行 800m）</span></div>
+          <div class="dc-line"><span class="dc-k">天气</span><span>-3～8℃ 早晨冰冻 · 注意保暖</span></div>
           <span class="dc-go">看详细路线与导航 →</span>
         </button>
 
@@ -579,8 +609,20 @@
           <div class="dc-line"><span class="dc-k">A线</span><span>西溪湿地摇橹船（自然课）</span></div>
           <div class="dc-line"><span class="dc-k">B线</span><span>动物园喂长颈鹿 + 花港喂鱼</span></div>
           <div class="dc-line"><span class="dc-k">C线</span><span>桥西伞 / 刀剪剑馆（最近）</span></div>
+          <div class="dc-line"><span class="dc-k">天气</span><span>0～10℃ 晴到多云 · 四天最暖</span></div>
           <span class="dc-go">点开切换 A/B/C →</span>
         </button>
+      </div>
+
+      <div class="mom-bar">
+        <div class="box-h">四日天气（杭州市气象台 12/24 查）</div>
+        <div class="wx-grid">
+          <div class="wx-cell"><strong>周五 12/25</strong>多云转晴 5～10℃<br/>偏北风 5～7 级（风大）</div>
+          <div class="wx-cell cold"><strong>周六 12/26</strong>晴到多云 -2～5℃<br/>有薄冰 · 室内避冷</div>
+          <div class="wx-cell cold"><strong>周日 12/27</strong>晴到少云 -3～8℃<br/>早晨冰冻 · 注意保暖</div>
+          <div class="wx-cell"><strong>周一 12/28</strong>晴到多云 0～10℃<br/>四天最暖 · 适合户外</div>
+        </div>
+        <div class="wx-note"><strong>明早青岛出发提醒：</strong>胶东机场周边预计受寒潮影响，阴有小雪/阵雪转多云、-6～1℃、北风 5～6 级阵风 8 级，路面可能湿滑结冰。东航 <strong>MU5537（07:15 起飞）</strong>建议 <strong>05:15 左右到机场</strong>，提前约好车并盯紧航班动态。</div>
       </div>
 
       <div class="mom-bar">
@@ -624,13 +666,13 @@
     <section class="panel" id="p-fri">
       <div class="banner">
         <div class="banner-t">周五 12/25 · 西湖轻启蒙 + 武林喷泉夜 <span class="badge b-purple">白天三人 → 晚爸单飞</span></div>
-        <div class="banner-s">妈妈 17:30 五楼海政厅赴晚宴（18:00 开席）</div>
+        <div class="banner-s">妈妈 17:30 五楼海政厅赴晚宴（18:00 开席） · 杭州多云转晴 5～10℃（偏北风 5～7 级）</div>
       </div>
       <div class="tl">
-        <div class="item"><div class="time">07:00</div><div class="card hi">
-          <div class="c-head"><span class="badge b-green">三人</span><span class="c-title">青岛飞杭州 · 海外海大酒店存行李</span><span class="c-meta">机场打车约 50 min</span></div>
+        <div class="item"><div class="time">07:15</div><div class="card hi">
+          <div class="c-head"><span class="badge b-green">三人</span><span class="c-title">东航 MU5537（胶东 07:15 → 萧山 T4 09:05）· 存行李</span><span class="c-meta">落地 T4 · 打车约 50 min</span></div>
           <div class="c-tags"><span class="tag age">2岁半刚起早</span><span class="tag">备好热水与推车</span></div>
-          <p class="c-desc">上塘路 333 号，先问能否提前入住；不提前就存行李直接轻装出门。</p>
+          <p class="c-desc">建议 <strong>05:15 左右到胶东机场</strong>（明早青岛寒潮小雪/大风防滑，提前约车）。<strong>落地航站楼是萧山 T4</strong>（回程 SC4772 在 T3，别走错）。到上塘路 333 号先问能否提前入住，不行就存行李轻装出门。</p>
           <div class="actions">
             <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E6%9D%AD%E5%B7%9E%E6%B5%B7%E5%A4%96%E6%B5%B7%E5%A4%A7%E9%85%92%E5%BA%97&city=330100&callnative=0">高德导航 ↗</a>
             <button class="btn" data-copy="杭州市拱墅区上塘路333号杭州海外海大酒店">复制地址</button>
@@ -687,7 +729,7 @@
     <section class="panel" id="p-sat">
       <div class="banner">
         <div class="banner-t">周六 12/26 · 动手科学 + 顶配绘本 / 看大船 <span class="badge b-blue">爸爸带娃全天</span></div>
-        <div class="banner-s">妈妈 08:00 签到 · 09–12 / 14–18 上课 · 20–22 答疑</div>
+        <div class="banner-s">妈妈 08:00 签到 · 09–12 / 14–18 上课 · 20–22 答疑 · 晴到多云 -2～5℃（有薄冰，室内避冷）</div>
       </div>
       <div class="tl">
         <div class="item"><div class="time">09:00</div><div class="card hi">
@@ -764,7 +806,7 @@
     <section class="panel" id="p-sun">
       <div class="banner">
         <div class="banner-t">周日 12/27 · 恐龙灰鲸 + 胜利河全家大餐 <span class="badge b-purple">白天爸单飞 → 18:00 会合</span></div>
-        <div class="banner-s">妈妈 09–12 / 14–18 上课 · 今晚续住海外海</div>
+        <div class="banner-s">妈妈 09–12 / 14–18 上课 · 今晚续住海外海 · 晴到少云 -3～8℃（早晨冰冻）</div>
       </div>
       <div class="tl">
         <div class="item"><div class="time">09:30</div><div class="card hi">
@@ -810,7 +852,7 @@
     <section class="panel" id="p-mon">
       <div class="banner">
         <div class="banner-t">周一 12/28 · 三人半日收尾 + 回青岛 <span class="badge b-green">三人同游</span></div>
-        <div class="banner-s">SC4772 · 17:00 萧山 T3 → 18:40 青岛 · <strong>13:30 必出发</strong></div>
+        <div class="banner-s">SC4772 · 17:00 萧山 T3 → 18:40 青岛 · <strong>13:30 必出发</strong> · 晴到多云 0～10℃（四天最暖）</div>
       </div>
 
       <div class="switch">
@@ -893,7 +935,7 @@
       <div class="tl" style="margin-top:10px;">
         <div class="item"><div class="time">13:30</div><div class="card hi">
           <div class="c-head"><span class="badge b-red">硬节点</span><span class="c-title">回海外海拿齐行李 → 出发去萧山机场 T3</span><span class="c-meta">15:00 前到 · 17:00 起飞</span></div>
-          <p class="c-desc">安检前倒空水杯，过检后接热水；<strong>T3 母婴室在 B22 登机口旁</strong>。核对户口本原件和身份证。</p>
+          <p class="c-desc"><strong>回程是萧山 T3</strong>（去程落地是 T4，别走错）。安检前倒空水杯，过检后接热水；<strong>T3 母婴室在 B22 登机口旁</strong>。核对户口本原件和身份证。</p>
           <div class="actions">
             <a class="btn nav" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E6%9D%AD%E5%B7%9E%E8%90%A7%E5%B1%B1%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BAT3&city=330100&callnative=0">导航萧山 T3 ↗</a>
           </div>
@@ -1151,7 +1193,7 @@
   </main>
 
   <footer class="foot">
-    <span>最后同步：2026-12-24 15:00 · 均未代订未购票 · 车程按上塘路 333 号海外海估算，出门前查实时营业与天气。</span>
+    <span>最后同步：2026-12-24 17:53 · 均未代订未购票 · 车程按上塘路 333 号海外海估算，出门前查实时营业与天气。</span>
     <span>彩蛋备选：烂苹果乐园《WA!恐龙》 / 湘湖长乔极地海洋公园</span>
   </footer>
 </div>

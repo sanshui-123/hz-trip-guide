@@ -588,6 +588,57 @@
   .near-mini-l { min-width: 0; flex: 1; }
   .near-mini-n { font-weight: 800; }
   .near-mini-m { font-size: 11.5px; color: var(--hz-muted); margin-top: 1px; }
+  /* Time-aware Now & Next focus card */
+  .now-box {
+    background: var(--hz-card);
+    border: 2px solid var(--hz-ink);
+    border-radius: var(--hz-r);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .now-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+  .now-title { font-size: 14.5px; font-weight: 800; }
+  .now-clock { font-size: 11.5px; font-weight: 700; color: var(--hz-muted); font-variant-numeric: tabular-nums; }
+  .now-list { display: flex; flex-direction: column; gap: 7px; }
+  .now-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 11px; border-radius: 10px; background: var(--hz-soft);
+    font-size: 13px;
+  }
+  .now-row.urgent { background: var(--hz-amber-bg); }
+  .now-row.live { background: var(--hz-green-bg); }
+  .now-t { font-weight: 800; font-size: 12.5px; min-width: 46px; font-variant-numeric: tabular-nums; color: var(--hz-ink); flex-shrink: 0; }
+  .now-m { flex: 1; min-width: 0; }
+  .now-m strong { display: block; font-size: 13px; }
+  .now-m span { font-size: 11.5px; color: var(--hz-muted); }
+  .now-eta { font-size: 11px; font-weight: 800; white-space: nowrap; color: var(--hz-blue); }
+  .now-row.live .now-eta { color: var(--hz-green); }
+  .now-row.urgent .now-eta { color: var(--hz-amber); }
+  .past-toggle {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px dashed var(--hz-line); background: transparent;
+    color: var(--hz-muted); font-size: 12px; font-weight: 700;
+    padding: 6px 11px; border-radius: 999px; cursor: pointer;
+    margin: 6px 0 8px; font-family: inherit;
+  }
+  .past-hidden { display: none !important; }
+  .day-card.is-today { border: 2px solid var(--hz-green); }
+  .day-card.is-past { opacity: .62; }
+  .tab.is-today { border-color: var(--hz-green); color: var(--hz-green); }
+  .tab.is-today.active { background: var(--hz-green); color: #fff; border-color: var(--hz-green); }
+  .wx-cell.is-today { border: 1.5px solid var(--hz-green); }
+  details.done-fold {
+    margin-top: 10px;
+    background: var(--hz-card);
+    border: 1px dashed var(--hz-line);
+    border-radius: var(--hz-r);
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: var(--hz-muted);
+  }
+  details.done-fold summary { cursor: pointer; font-weight: 700; }
+  details.done-fold .grid-2 { margin-top: 10px; color: var(--hz-ink); }
+
 
 
   /* Footer + Toast */
@@ -633,10 +684,11 @@
       <span class="age-pill">适合 2 岁半男宝</span>
     </div>
     <div class="hero-chips">
-      <span class="chip">去程 12/25 MU5537 · 07:15 胶东 → 预计 08:37 萧山 T4（无餐食）</span>
+      <span class="chip" id="chip-outbound">去程 12/25 MU5537 · 07:15 胶东 → 预计 08:37 萧山 T4（无餐食）</span>
+      <span class="chip hidden" id="chip-today-wx">今日天气</span>
       <span class="chip hi">回程 12/28 17:00 SC4772 · T3 · 13:30 出发</span>
       <span class="chip">✅ 自然博物院杭州馆已约</span>
-      <span class="chip">同步：12/25 10:07</span>
+      <span class="chip">同步：12/25 10:17</span>
     </div>
     <div class="wx-tip">
       小提示：每个景点和餐厅都配了「百度导航」与「复制地址」。微信里打开时，点右上角 <strong>··· → 在浏览器打开</strong>，跳转导航最顺畅。
@@ -646,10 +698,10 @@
   <nav class="nav-wrap" role="tablist">
     <button class="tab active" data-tab="overview">总览</button>
     <button class="tab" data-tab="near">📍附近推荐</button>
-    <button class="tab" data-tab="fri">周五 12/25</button>
-    <button class="tab" data-tab="sat">周六 12/26</button>
-    <button class="tab" data-tab="sun">周日 12/27</button>
-    <button class="tab" data-tab="mon">周一 12/28</button>
+    <button class="tab" data-tab="fri" data-day="2026-12-25">周五 12/25</button>
+    <button class="tab" data-tab="sat" data-day="2026-12-26">周六 12/26</button>
+    <button class="tab" data-tab="sun" data-day="2026-12-27">周日 12/27</button>
+    <button class="tab" data-tab="mon" data-day="2026-12-28">周一 12/28</button>
     <button class="tab" data-tab="food">美食清单</button>
     <button class="tab" data-tab="gift">特产与特色</button>
     <button class="tab" data-tab="check">打卡核对</button>
@@ -658,6 +710,16 @@
   <main class="body">
     <!-- OVERVIEW -->
     <section class="panel active" id="p-overview">
+      <div class="now-box" id="now-box">
+        <div class="now-head">
+          <div class="now-title">🎯 现在 &amp; 接下来（已自动隐藏过去行程）</div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="now-clock" id="now-clock"></span>
+            <button class="past-toggle" id="btn-toggle-past" type="button" style="margin:0;padding:3px 9px;font-size:11px;">显示已过</button>
+          </div>
+        </div>
+        <div class="now-list" id="now-list"></div>
+      </div>
       <button class="todo-bar" data-jump="check" type="button">
         <div class="todo-bar-main">
           <div class="todo-bar-t" id="ov-todo-t">当下待办进度</div>
@@ -681,7 +743,7 @@
         </div>
       </div>
       <div class="grid-2">
-        <button class="day-card" data-jump="fri">
+        <button class="day-card" data-jump="fri" data-day="2026-12-25">
           <div class="dc-top"><span class="dc-date">周五 12/25</span><span class="badge b-purple">白天三人 → 晚爸单飞</span></div>
           <div class="dc-theme">西湖河坊街 + 武林喷泉拉满</div>
           <div class="dc-line"><span class="dc-k">上午</span><span>MU5537 07:15→预计08:37 T4(09:07接机)</span></div>
@@ -691,7 +753,7 @@
           <span class="dc-go">看拉满路线与排队避峰 →</span>
         </button>
 
-        <button class="day-card" data-jump="sat">
+        <button class="day-card" data-jump="sat" data-day="2026-12-26">
           <div class="dc-top"><span class="dc-date">周六 12/26</span><span class="badge b-blue">爸爸带娃全天拉满</span></div>
           <div class="dc-theme">科技馆 + 运河馆 + 桥西三馆 + 夜游</div>
           <div class="dc-line"><span class="dc-k">上午</span><span>浙江省科技馆（1F–2F）→早午饭</span></div>
@@ -701,7 +763,7 @@
           <span class="dc-go">看拉满路线与导航 →</span>
         </button>
 
-        <button class="day-card" data-jump="sun">
+        <button class="day-card" data-jump="sun" data-day="2026-12-27">
           <div class="dc-top"><span class="dc-date">周日 12/27</span><span class="badge b-purple">白天爸拉满 → 晚全家</span></div>
           <div class="dc-theme">自然博物院 + 之江四馆 + 胜利河大餐</div>
           <div class="dc-line"><span class="dc-k">上午</span><span>✅自然博物院杭州馆(09:00–12:00)</span></div>
@@ -711,7 +773,7 @@
           <span class="dc-go">看拉满路线与导航 →</span>
         </button>
 
-        <button class="day-card" data-jump="mon">
+        <button class="day-card" data-jump="mon" data-day="2026-12-28">
           <div class="dc-top"><span class="dc-date">周一 12/28</span><span class="badge b-green">三人 · 13:30 出发</span></div>
           <div class="dc-theme">半日三选一 + 17:00 飞青岛</div>
           <div class="dc-line"><span class="dc-k">A线</span><span>西溪湿地摇橹船（自然课）</span></div>
@@ -725,20 +787,20 @@
       <div class="mom-bar">
         <div class="box-h">四日天气（杭州市气象台 12/24 查）</div>
         <div class="wx-grid">
-          <div class="wx-cell"><strong>周五 12/25</strong>多云转晴 5～10℃<br/>偏北风 5～7 级（风大）</div>
-          <div class="wx-cell cold"><strong>周六 12/26</strong>晴到多云 -2～5℃<br/>有薄冰 · 室内避冷</div>
-          <div class="wx-cell cold"><strong>周日 12/27</strong>晴到少云 -3～8℃<br/>早晨冰冻 · 注意保暖</div>
-          <div class="wx-cell"><strong>周一 12/28</strong>晴到多云 0～10℃<br/>四天最暖 · 适合户外</div>
+          <div class="wx-cell" data-day="2026-12-25"><strong>周五 12/25</strong>多云转晴 5～10℃<br/>偏北风 5～7 级（风大）</div>
+          <div class="wx-cell cold" data-day="2026-12-26"><strong>周六 12/26</strong>晴到多云 -2～5℃<br/>有薄冰 · 室内避冷</div>
+          <div class="wx-cell cold" data-day="2026-12-27"><strong>周日 12/27</strong>晴到少云 -3～8℃<br/>早晨冰冻 · 注意保暖</div>
+          <div class="wx-cell" data-day="2026-12-28"><strong>周一 12/28</strong>晴到多云 0～10℃<br/>四天最暖 · 适合户外</div>
         </div>
-        <div class="wx-note"><strong>明早青岛出发提醒：</strong>胶东机场周边预计受寒潮影响，阴有小雪/阵雪转多云、-6～1℃、北风 5～6 级阵风 8 级，路面可能湿滑结冰。东航 <strong>MU5537（07:15 起飞）</strong>建议 <strong>05:15 左右到机场</strong>，提前约好车并盯紧航班动态。</div>
+        <div class="wx-note" id="qd-depart-note"><strong>明早青岛出发提醒：</strong>胶东机场周边预计受寒潮影响，阴有小雪/阵雪转多云、-6～1℃、北风 5～6 级阵风 8 级，路面可能湿滑结冰。东航 <strong>MU5537（07:15 起飞）</strong>建议 <strong>05:15 左右到机场</strong>，提前约好车并盯紧航班动态。</div>
       </div>
 
       <div class="mom-bar">
         <div class="box-h">妈妈行程一览（方便两人对齐交接）</div>
         <div class="mom-grid">
-          <div class="mom-cell"><strong>周五 12/25</strong>17:30 到海外海五楼海政厅<br/>18:00 晚宴开席</div>
-          <div class="mom-cell"><strong>周六 12/26</strong>08:00–09:00 签到 · 09–12 / 14–18 上课<br/>20:00–22:00 实操答疑</div>
-          <div class="mom-cell"><strong>周日 12/27</strong>09–12 / 14–18 上课<br/>12–14 可课间换手 · 18:00 会合吃大餐</div>
+          <div class="mom-cell" data-day="2026-12-25"><strong>周五 12/25</strong>17:30 到海外海五楼海政厅<br/>18:00 晚宴开席</div>
+          <div class="mom-cell" data-day="2026-12-26"><strong>周六 12/26</strong>08:00–09:00 签到 · 09–12 / 14–18 上课<br/>20:00–22:00 实操答疑</div>
+          <div class="mom-cell" data-day="2026-12-27"><strong>周日 12/27</strong>09–12 / 14–18 上课<br/>12–14 可课间换手 · 18:00 会合吃大餐</div>
         </div>
       </div>
 
@@ -802,7 +864,7 @@
         <div class="banner-s">妈妈 17:30 五楼海政厅赴晚宴（18:00 开席） · 杭州多云转晴 5～10℃（偏北风 5～7 级）</div>
       </div>
       <div class="tl">
-        <div class="item"><div class="time">07:15</div><div class="card hi">
+        <div class="item" data-end="2026-12-25T09:50:00+08:00"><div class="time">07:15</div><div class="card hi">
           <div class="c-head"><span class="badge b-green">三人</span><span class="c-title">东航 MU5537（胶东 07:15 → 萧山 T4 预计 08:37）· 09:07 接机</span><span class="c-meta">柜台 J04–J11 · 登机口 42</span></div>
           <div class="c-tags"><span class="tag age">机上无餐食</span><span class="tag">靠廊桥</span><span class="tag">左侧可看日出</span><span class="tag">已约 T4 接机</span></div>
           <p class="c-desc">05:00 送机出发、约 <strong>05:15–05:20 到胶东</strong>，直奔 <strong>J04–J11</strong> 人工柜台打登机牌+挂推车条（登机口 <strong>42</strong> 离安检 5–10 分钟，以实时大屏为准）。<strong>机上无餐食，随身带点面包/饼干垫肚子！</strong>落地 <strong>萧山 T4</strong>（计划 09:05，预计 08:37；回程 SC4772 在 T3，别走错），已约 <strong>09:07 接机</strong>直达上塘路 333 号海外海。</p>
@@ -812,7 +874,7 @@
           </div>
         </div></div>
 
-        <div class="item"><div class="time">10:30</div><div class="card">
+        <div class="item" data-end="2026-12-25T11:20:00+08:00"><div class="time">10:30</div><div class="card">
           <div class="c-head"><span class="badge b-green">三人</span><span class="c-title">湖滨二公园 → 顺取午餐号（冷了进 in77）</span><span class="c-meta">10:00 到店存行李即走</span></div>
           <div class="c-tags"><span class="tag age">推车全平</span><span class="tag">抢早避午峰</span></div>
           <p class="c-desc">先到西湖边看大游船、找松鼠；<strong>10:50 手机先看杭州酒家 / 绿茶 / 新白鹿排队进度</strong>，提前远程取号。</p>
@@ -821,7 +883,7 @@
           </div>
         </div></div>
 
-        <div class="item"><div class="time">11:00</div><div class="card">
+        <div class="item" data-end="2026-12-25T13:00:00+08:00"><div class="time">11:00</div><div class="card">
           <div class="c-head"><span class="badge b-amber">早午饭避峰</span><span class="c-title">杭州酒家（延安路总店）或 周边 4 家备选</span><span class="c-meta">11:30后排 1–2h</span></div>
           <div class="c-tags"><span class="tag age">2岁半吃龙井虾仁</span><span class="tag">11:00 前到少排</span></div>
           <p class="c-desc"><strong>杭州酒家</strong> 11:30–13:00 常排 1–2 小时，尽量 <strong>11:00 前到店</strong>。排太久直接切附近：<strong>奎元馆解放路总店</strong>（翻台极快）/ <strong>新白鹿 in77 C区</strong> / <strong>弄堂里</strong> / <strong>绿茶</strong>。</p>
@@ -832,7 +894,7 @@
           </div>
         </div></div>
 
-        <div class="item"><div class="time">13:00</div><div class="card">
+        <div class="item" data-end="2026-12-25T16:45:00+08:00"><div class="time">13:00</div><div class="card">
           <div class="c-head"><span class="badge b-green">三人</span><span class="c-title">杭州博物馆（粮道山 18 号）+ 河坊街 / 南宋御街</span><span class="c-meta">09:00–16:30（16:00 停入）</span></div>
           <div class="c-tags"><span class="tag age">沉浸式光影厅</span><span class="tag">免费 · 建议公号约</span><span class="tag">周一闭</span></div>
           <p class="c-desc">拉满室内档期避大风！看镇馆<strong>战国水晶杯</strong> + 2F 西湖文化光影展；出馆顺逛<strong>河坊街 &amp; 南宋御街</strong>（一站看王星记、张小泉、万事利，顺路知味观买下午茶）。</p>
@@ -843,7 +905,7 @@
           </div>
         </div></div>
 
-        <div class="item"><div class="time">16:45</div><div class="card">
+        <div class="item" data-end="2026-12-25T19:20:00+08:00"><div class="time">16:45</div><div class="card">
           <div class="c-head"><span class="badge b-amber">爸单飞晚饭</span><span class="c-title">打车回拱墅 · 17:00 前取号避峰</span><span class="c-meta">妈妈 17:30 五楼海政厅</span></div>
           <div class="c-tags"><span class="tag age">热门店晚间排 1–2h</span><span class="tag">多店备选</span></div>
           <p class="c-desc"><strong>新周记</strong>（沈塘桥/湖墅南路）饭点常排 1h+，尽量 <strong>17:00 前开餐或线上提前取号</strong>。备选：<strong>大兜路韵河楼 / 江南驿</strong>、<strong>食为鲜</strong>、<strong>运河上街天天见面</strong>（随到随吃）。</p>
@@ -854,7 +916,7 @@
           </div>
         </div></div>
 
-        <div class="item"><div class="time">19:30</div><div class="card">
+        <div class="item" data-end="2026-12-25T22:00:00+08:00"><div class="time">19:30</div><div class="card">
           <div class="c-head"><span class="badge b-blue">爸单飞夜游</span><span class="c-title">武林广场音乐喷泉 + 杭州大厦 / 国大逛暖气</span><span class="c-meta">冬令 18:30 / 19:30 / 20:30</span></div>
           <div class="c-tags"><span class="tag age">声光电感官启蒙</span><span class="tag">全平推车不挤</span></div>
           <p class="c-desc">看完 20 分钟喷泉（遇大风可能停开），冷了直接进旁边<strong>杭州大厦 / 国大城市广场</strong>遛娃喝热饮，电量耗尽再回酒店。</p>
@@ -873,7 +935,7 @@
         <div class="banner-s">妈妈 08:00 签到 · 09–12 / 14–18 上课 · 20–22 答疑 · 晴到多云 -2～5℃（有薄冰，室内避冷）</div>
       </div>
       <div class="tl">
-        <div class="item"><div class="time">09:00</div><div class="card hi">
+        <div class="item" data-end="2026-12-26T11:05:00+08:00"><div class="time">09:00</div><div class="card hi">
           <div class="c-head"><span class="badge b-blue">爸单飞</span><span class="c-title">浙江省科技馆（只盯 1F + 2F）</span><span class="c-meta">车程 5–10 min</span></div>
           <div class="c-tags"><span class="tag age">2岁半动手因果</span><span class="tag">免费 · 电梯推车顺</span><span class="tag">周一二闭</span></div>
           <p class="c-desc">1F 看宇宙、海底、气象台风、蛟龙号模型；2F 玩互动装置和机器人表演，3F 直接跳过。</p>
@@ -885,7 +947,7 @@
           </div>
         </div></div>
 
-        <div class="item"><div class="time">11:00</div><div class="card">
+        <div class="item" data-end="2026-12-26T12:45:00+08:00"><div class="time">11:00</div><div class="card">
           <div class="c-head"><span class="badge b-amber">早午饭避峰</span><span class="c-title">银泰 5F 新白鹿 / 复兴面王 / 周边快吃</span><span class="c-meta">11:00 前到少排</span></div>
           <div class="c-tags"><span class="tag age">新白鹿高峰排 30–60m</span><span class="tag">复兴面王排 30–60m</span></div>
           <p class="c-desc">省心坐宝宝椅选<strong>西湖文化广场银泰 5F 新白鹿</strong>（提前 11:00 前线上取号）；想吃锅气面去<strong>复兴面王（河东路）</strong>（说面煮烂少盐）；不想等位直接进<strong>银泰其他简餐/面馆</strong>。</p>
@@ -895,7 +957,7 @@
           </div>
         </div></div>
 
-        <div class="item"><div class="time">12:45</div><div class="card">
+        <div class="item" data-end="2026-12-26T14:30:00+08:00"><div class="time">12:45</div><div class="card">
           <div class="c-head"><span class="badge b-blue">下午 1</span><span class="c-title">中国京杭大运河博物馆（大船模型 + 广场看货船）</span><span class="c-meta">16:00 停入 · 周一闭</span></div>
           <div class="c-tags"><span class="tag age">室内避薄冰</span><span class="tag">车程 10–15 min</span></div>
           <p class="c-desc">取消午休直接拉满！先逛室内大船模型展厅，出馆沿平坦广场数货船过桥洞。</p>
@@ -905,7 +967,7 @@
           </div>
         </div></div>
 
-        <div class="item"><div class="time">14:30</div><div class="card">
+        <div class="item" data-end="2026-12-26T16:50:00+08:00"><div class="time">14:30</div><div class="card">
           <div class="c-head"><span class="badge b-blue">下午 2</span><span class="c-title">桥西伞 / 刀剪剑 / 扇馆 + 手工艺活态馆 + 小河直街</span><span class="c-meta">09:00–16:30</span></div>
           <div class="c-tags"><span class="tag age">全紧挨着不绕路</span><span class="tag">可顺坐 3 元水上巴士</span></div>
           <p class="c-desc">看完大油纸伞和手艺人现场制作，顺逛<strong>小河直街 / 大兜路</strong>（可顺坐 3 元水上巴士 1 号线看老桥）。</p>
@@ -915,7 +977,7 @@
           </div>
         </div></div>
 
-        <div class="item"><div class="time">16:50</div><div class="card">
+        <div class="item" data-end="2026-12-26T18:30:00+08:00"><div class="time">16:50</div><div class="card">
           <div class="c-head"><span class="badge b-amber">早晚饭避峰</span><span class="c-title">大兜路 / 运河上街 / 湖墅南路（5 家任选）</span><span class="c-meta">17:00 前到少排</span></div>
           <p class="c-desc"><strong>韵河楼（大兜路）</strong>空间大气少排；<strong>江南驿（大兜路 142 号）</strong>17:00 刚开餐免大排；<strong>运河上街（天天见面/商场正餐）</strong>随到随吃母婴室齐；想吃社区小馆选<strong>食为鲜</strong>（桌少早到）。</p>
           <div class="actions">
@@ -925,7 +987,7 @@
           </div>
         </div></div>
 
-        <div class="item"><div class="time">18:30</div><div class="card">
+        <div class="item" data-end="2026-12-26T22:00:00+08:00"><div class="time">18:30</div><div class="card">
           <div class="c-head"><span class="badge b-blue">晚间续场</span><span class="c-title">拱宸桥/香积寺运河灯光夜景 或 武林喷泉 19:30</span><span class="c-meta">玩到 20:30 回酒店</span></div>
           <p class="c-desc">妈妈 20–22 点答疑，爸爸带娃看运河夜景灯光或二刷喷泉 + 商场暖气溜达，电量拉满回房洗澡等妈妈下课。</p>
         </div></div>
@@ -939,7 +1001,7 @@
         <div class="banner-s">妈妈 09–12 / 14–18 上课 · 今晚续住海外海 · 晴到少云 -3～8℃（早晨冰冻）</div>
       </div>
       <div class="tl">
-        <div class="item"><div class="time">09:30</div><div class="card hi">
+        <div class="item" data-end="2026-12-27T11:15:00+08:00"><div class="time">09:30</div><div class="card hi">
           <div class="c-head"><span class="badge b-blue">爸单飞</span><span class="c-title">浙江自然博物院杭州馆（西湖文化广场 6 号）</span><span class="c-meta">车程 5–10 min</span></div>
           <div class="c-tags"><span class="tag age">2岁半动物世界观</span><span class="tag">免费借童车</span><span class="tag">三楼母婴室</span><span class="tag">周一闭</span></div>
           <p class="c-desc"><strong>从下往上逛</strong>：1F 生命长墙/灰鲸骨架 → 2F 马门溪龙/北极熊（怕大骨架绕开）→ 3F 珍稀动物生态。</p>
@@ -951,7 +1013,7 @@
           </div>
         </div></div>
 
-        <div class="item"><div class="time">11:15</div><div class="card">
+        <div class="item" data-end="2026-12-27T12:45:00+08:00"><div class="time">11:15</div><div class="card">
           <div class="c-head"><span class="badge b-amber">午饭</span><span class="c-title">西湖文化广场银泰 5F 新白鹿（或周边快吃）</span><span class="c-meta">步行 200m · 趁早去</span></div>
           <div class="c-tags"><span class="tag age">高峰排 30–60m</span><span class="tag">宝宝椅齐</span></div>
           <p class="c-desc">11:15 进商场提前取号：西湖牛肉羹、蒸水蛋、蛋黄豆腐、东坡肉瘦肉拌饭；排队久就近选银泰面馆/复兴面王。</p>
@@ -961,7 +1023,7 @@
           </div>
         </div></div>
 
-        <div class="item"><div class="time">12:45</div><div class="card hi">
+        <div class="item" data-end="2026-12-27T17:15:00+08:00"><div class="time">12:45</div><div class="card hi">
           <div class="c-head"><span class="badge b-blue">下午拉满大招</span><span class="c-title">之江文化中心四馆连逛（周一全闭！）</span><span class="c-meta">车程 30–40 min · 17:00 闭</span></div>
           <div class="c-tags"><span class="tag age">顶配室内避冷</span><span class="tag">图书馆免约</span><span class="tag">浙博需约/16:30停入</span></div>
           <p class="c-desc">不午休直接冲顶配室内综合体：<strong>浙江图书馆之江馆 2F 黄标幼儿绘本区</strong>（红色儿童巴士）→ 地下互通<strong>文学馆 4F 儿童空间</strong> → <strong>非遗馆</strong>（1:1 大海船+戏台）→ <strong>省博物馆之江馆</strong>（周日需在「浙江省博物馆」公号约，地下 1F 人文探索体验馆）。吃轻食或回城途中解决。</p>
@@ -972,7 +1034,7 @@
           </div>
         </div></div>
 
-        <div class="item"><div class="time">18:15</div><div class="card hi">
+        <div class="item" data-end="2026-12-27T21:30:00+08:00"><div class="time">18:15</div><div class="card hi">
           <div class="c-head"><span class="badge b-amber">全家已定</span><span class="c-title">老头儿油爆虾（胜利河美食街店）+ 红灯笼夜游</span><span class="c-meta">步行 800m · 霞湾巷 272 号</span></div>
           <div class="c-tags"><span class="tag age">黄金饭点排 1–2h</span><span class="tag">有儿童椅</span><span class="tag">17:30 先问等位</span></div>
           <p class="c-desc">17:00 从之江返程时<strong>先手机线上取号 / 17:30 打电话问等位</strong>（周末 18–20 点常排 1–2 小时！）。备选同街/周边：<strong>韵河楼（大兜路）</strong>、<strong>食为鲜</strong>。饭后看胜利河红灯笼 + 大兜路散步 20 分钟。</p>
@@ -1377,8 +1439,8 @@
       </div>
 
       <div class="chk-ctrl">
-        <button class="pill active" data-cfilter="all" type="button">全部</button>
-        <button class="pill" data-cfilter="todo" type="button" id="btn-todo-filter">只看未完成</button>
+        <button class="pill" data-cfilter="all" type="button">全部</button>
+        <button class="pill active" data-cfilter="todo" type="button" id="btn-todo-filter">只看未完成</button>
         <button class="btn gzh" id="btn-copy-todo" type="button">复制未完成清单发助手</button>
         <button class="btn" id="btn-reset-chk" type="button">重置</button>
       </div>
@@ -1402,28 +1464,7 @@
         <div class="local-hint">说明：所有勾选和填写内容只存在你本机浏览器（localStorage），不会上传到网络，也不会同步到他人手机。要让我到点只提醒未完成项，点「复制未完成清单发助手」粘回聊天即可。</div>
       </div>
 
-      <div class="grid-2" id="chk-groups">
-        <div class="chk-card">
-          <div class="chk-h">1. 今晚出门前 · 12/24</div>
-          <label class="chk-row" data-p="今晚"><input type="checkbox" data-k="t1" /><span>洗衣机衣服掏出、晾衣收进屋、脏衣归拢</span></label>
-          <label class="chk-row" data-p="今晚"><input type="checkbox" data-k="t2" /><span>关紧门窗、倒厨余垃圾、清易坏食物、关燃气阀/多余电源</span></label>
-          <label class="chk-row" data-p="今晚"><input type="checkbox" data-k="t3" /><span>家中照看交接妥当（4 天粮水/物品收好）</span></label>
-          <label class="chk-row" data-p="今晚"><input type="checkbox" data-k="t4" /><span>✅ <strong>12/27 浙江自然博物院「杭州馆」已约成功</strong>（09:00–12:00，1 张成人，未满 3 岁免约）</span></label>
-          <label class="chk-row" data-p="今晚"><input type="checkbox" data-k="t5" /><span><strong>随身包</strong>：身份证原件 + 宝宝户口本整本原件 + 充电宝 + 电脑/电源/有线网转接器</span></label>
-          <label class="chk-row" data-p="今晚"><input type="checkbox" data-k="t6" /><span><strong>随身带娃</strong>：空水杯 + 1–2 瓶未开封奶 + <strong>早餐干粮（MU5537 无餐食）</strong> + 保湿霜(≤100mL) + 湿巾/备用衣裤</span></label>
-          <label class="chk-row" data-p="今晚"><input type="checkbox" data-k="t7" /><span><strong>托运箱</strong>：厚保暖衣/帽子手套围巾 + 晚宴装 + 宽松纯棉内层 + 单独小毛巾 + <strong>指甲剪(必托运)</strong></span></label>
-          <label class="chk-row" data-p="今晚"><input type="checkbox" data-k="t8" /><span><strong>防漏托运</strong>：护肤油/霜拧紧套密封袋 + 常温奶 4–6 瓶套袋放箱子中间 + 折叠推车防风罩</span></label>
-          <label class="chk-row" data-p="今晚"><input type="checkbox" data-k="t9" /><span>设好明早起床闹钟 + 睡前查航旅纵横/东航 App 动态</span></label>
-        </div>
-
-        <div class="chk-card">
-          <div class="chk-h">2. 明早去机场 · 12/25</div>
-          <label class="chk-row" data-p="明早"><input type="checkbox" data-k="m1" /><span>确认送机车到齐、行李箱与折叠推车放得下</span></label>
-          <label class="chk-row" data-p="明早"><input type="checkbox" data-k="m2" /><span>看一眼 MU5537（07:15 胶东→预计 08:37 萧山 T4，无餐食）有无临时变动</span></label>
-          <label class="chk-row" data-p="明早"><input type="checkbox" data-k="m3" /><span>东航人工柜台 <strong>J04–J11</strong> 打纸质登机牌 + 推车挂条（登机口 42，以实时为准）</span></label>
-          <label class="chk-row" data-p="明早"><input type="checkbox" data-k="m4" /><span>人工/家庭安检通道（主动说明带娃与奶），安检前倒空水杯</span></label>
-        </div>
-
+            <div class="grid-2" id="chk-groups">
         <div class="chk-card">
           <div class="chk-h">3. 周五杭州 · 12/25</div>
           <label class="chk-row" data-p="周五"><input type="checkbox" data-k="f1" /><span>萧山 T4 落地坐已约 <strong>09:07 接机</strong>到海外海（上塘路 333 号），问提前入住/存行李</span></label>
@@ -1445,11 +1486,37 @@
           <label class="chk-row" data-p="周一"><input type="checkbox" data-k="r2" /><span><strong>13:30 必从酒店出发去萧山 T3</strong>（不是 T4！核对证件随身+倒空水杯）</span></label>
         </div>
       </div>
+
+      <details class="done-fold" id="done-chk-fold">
+        <summary>✅ 已完成的出发前准备（12/24 收尾 + 12/25 机场，共 13 项 · 点开回看）</summary>
+        <div class="grid-2">
+        <div class="chk-card">
+          <div class="chk-h">1. 今晚出门前 · 12/24</div>
+          <label class="chk-row" data-p="今晚"><input type="checkbox" data-k="t1" /><span>洗衣机衣服掏出、晾衣收进屋、脏衣归拢</span></label>
+          <label class="chk-row" data-p="今晚"><input type="checkbox" data-k="t2" /><span>关紧门窗、倒厨余垃圾、清易坏食物、关燃气阀/多余电源</span></label>
+          <label class="chk-row" data-p="今晚"><input type="checkbox" data-k="t3" /><span>家中照看交接妥当（4 天粮水/物品收好）</span></label>
+          <label class="chk-row" data-p="今晚"><input type="checkbox" data-k="t4" /><span>✅ <strong>12/27 浙江自然博物院「杭州馆」已约成功</strong>（09:00–12:00，1 张成人，未满 3 岁免约）</span></label>
+          <label class="chk-row" data-p="今晚"><input type="checkbox" data-k="t5" /><span><strong>随身包</strong>：身份证原件 + 宝宝户口本整本原件 + 充电宝 + 电脑/电源/有线网转接器</span></label>
+          <label class="chk-row" data-p="今晚"><input type="checkbox" data-k="t6" /><span><strong>随身带娃</strong>：空水杯 + 1–2 瓶未开封奶 + <strong>早餐干粮（MU5537 无餐食）</strong> + 保湿霜(≤100mL) + 湿巾/备用衣裤</span></label>
+          <label class="chk-row" data-p="今晚"><input type="checkbox" data-k="t7" /><span><strong>托运箱</strong>：厚保暖衣/帽子手套围巾 + 晚宴装 + 宽松纯棉内层 + 单独小毛巾 + <strong>指甲剪(必托运)</strong></span></label>
+          <label class="chk-row" data-p="今晚"><input type="checkbox" data-k="t8" /><span><strong>防漏托运</strong>：护肤油/霜拧紧套密封袋 + 常温奶 4–6 瓶套袋放箱子中间 + 折叠推车防风罩</span></label>
+          <label class="chk-row" data-p="今晚"><input type="checkbox" data-k="t9" /><span>设好明早起床闹钟 + 睡前查航旅纵横/东航 App 动态</span></label>
+        </div>
+
+        <div class="chk-card">
+          <div class="chk-h">2. 明早去机场 · 12/25</div>
+          <label class="chk-row" data-p="明早"><input type="checkbox" data-k="m1" /><span>确认送机车到齐、行李箱与折叠推车放得下</span></label>
+          <label class="chk-row" data-p="明早"><input type="checkbox" data-k="m2" /><span>看一眼 MU5537（07:15 胶东→预计 08:37 萧山 T4，无餐食）有无临时变动</span></label>
+          <label class="chk-row" data-p="明早"><input type="checkbox" data-k="m3" /><span>东航人工柜台 <strong>J04–J11</strong> 打纸质登机牌 + 推车挂条（登机口 42，以实时为准）</span></label>
+          <label class="chk-row" data-p="明早"><input type="checkbox" data-k="m4" /><span>人工/家庭安检通道（主动说明带娃与奶），安检前倒空水杯</span></label>
+        </div>
+        </div>
+      </details>
     </section>
   </main>
 
   <footer class="foot">
-    <span>最后同步：2026-12-25 10:07 · 车程按上塘路 333 号海外海估算 · 排队时间与人均为常规参考，以门店实时为准。</span>
+    <span>最后同步：2026-12-25 10:17 · 车程按上塘路 333 号海外海估算 · 排队时间与人均为常规参考，以门店实时为准。</span>
     <span>彩蛋备选：烂苹果乐园《WA!恐龙》 / 湘湖长乔极地海洋公园</span>
   </footer>
 </div>
@@ -1538,7 +1605,7 @@
   const noteKey = 'hz_partner_notes_v1';
   let st = {};
   let notes = {};
-  let cfilter = 'all';
+  let cfilter = 'todo';
   try { st = JSON.parse(localStorage.getItem(key) || '{}'); } catch(e) {}
   try { notes = JSON.parse(localStorage.getItem(noteKey) || '{}'); } catch(e) {}
 
@@ -1582,10 +1649,13 @@
       const visible = card.querySelectorAll('.chk-row:not(.hidden)').length;
       card.classList.toggle('hidden', cfilter === 'todo' && visible === 0);
     });
+    const activeBoxes = [...document.querySelectorAll('#chk-groups .chk-row input[type="checkbox"]')];
+    const activeDone = activeBoxes.filter(x => x.checked).length;
+    const activeLeft = activeBoxes.length - activeDone;
     const left = total - n;
     pf.style.width = (total ? Math.round(n / total * 100) : 0) + '%';
-    pt.textContent = n + ' / ' + total + ' 已完成 · 差 ' + left + ' 项';
-    if (todoFilterBtn) todoFilterBtn.textContent = '只看未完成（' + left + '）';
+    pt.textContent = '行程中 ' + activeDone + ' / ' + activeBoxes.length + ' · 总 ' + n + '/' + total;
+    if (todoFilterBtn) todoFilterBtn.textContent = '只看未完成（' + activeLeft + '）';
     if (doneMsg) doneMsg.classList.toggle('show', left === 0 && total > 0);
     if (ovT && ovS && ovG) {
       if (left === 0 && total > 0) {
@@ -1593,15 +1663,16 @@
         ovS.textContent = '放心出发 / 返程，随手记也已保存';
         ovG.textContent = '看打卡 →';
       } else {
-        ovT.textContent = '当下进度：已完成 ' + n + ' / ' + total + '（还差 ' + left + ' 项）';
+        ovT.textContent = '接下来还差 ' + activeLeft + ' 项待办（已完成 ' + activeDone + ' / ' + activeBoxes.length + '）';
         ovS.textContent = (notes.mon && notes.mon !== '待定' ? '周一已选 ' + notes.mon + ' · ' : '') + '点开勾选或一键复制未完成发助手';
         ovG.textContent = '去核对 →';
       }
     }
   }
 
-  if (st.t4 === undefined) st.t4 = true;
-  if (st.t9 === undefined) st.t9 = false;
+  ['t1','t2','t3','t4','t5','t6','t7','t8','t9','m1','m2','m3','m4'].forEach(k => {
+    if (st[k] === undefined) st[k] = true;
+  });
   boxes.forEach(b => {
     if (st[b.dataset.k]) b.checked = true;
     b.addEventListener('change', () => {
@@ -1879,6 +1950,156 @@
     });
   }
   renderNearby();
+
+  // --- Time-Aware Auto-Hide & Now/Next Focus Engine ---
+  const HZ_AGENDA = [
+    { start:'2026-12-25T09:05:00+08:00', end:'2026-12-25T10:30:00+08:00', label:'10:00', title:'海外海前台存行李 / 问提前入住', sub:'拱墅区上塘路 333 号 · 瞄一眼五楼海政厅', kw:'杭州海外海大酒店', tab:'fri' },
+    { start:'2026-12-25T10:30:00+08:00', end:'2026-12-25T11:15:00+08:00', label:'10:30', title:'湖滨二公园 → 10:50 手机先取号', sub:'5～10℃ 北风大戴防风帽 · 冷了钻 in77', kw:'湖滨二公园', tab:'fri' },
+    { start:'2026-12-25T11:00:00+08:00', end:'2026-12-25T12:55:00+08:00', label:'11:00', title:'杭州酒家抢早午饭（11:30 后排 1–2h）', sub:'备选：奎元馆 / in77 新白鹿 / 绿茶 / 弄堂里', kw:'杭州酒家延安路总店', tab:'fri' },
+    { start:'2026-12-25T13:00:00+08:00', end:'2026-12-25T16:45:00+08:00', label:'13:00', title:'杭州博物馆 + 河坊街 / 南宋御街', sub:'16:00 停入免费需约 · 暖气足躲风顺看老字号', kw:'杭州博物馆', tab:'fri' },
+    { start:'2026-12-25T16:45:00+08:00', end:'2026-12-25T17:55:00+08:00', label:'16:45', title:'回拱墅 · 妈妈 17:30 五楼晚宴 · 爸抢早吃', sub:'新周记(17:00前) / 韵河楼 / 江南驿 / 运河上街', kw:'新周记 沈塘桥', tab:'fri' },
+    { start:'2026-12-25T17:50:00+08:00', end:'2026-12-25T18:20:00+08:00', label:'18:00', title:'⚡ 抢周六「浙江省科技馆」放票！', sub:'文旅壹卡通选周六 9:00–12:00，大人+娃两人都亮', tab:'sat', urgent:true },
+    { start:'2026-12-25T19:20:00+08:00', end:'2026-12-25T21:15:00+08:00', label:'19:30', title:'武林广场音乐喷泉 + 商场暖气收尾', sub:'19:30/20:30 场 · 杭州大厦/国大喝热饮', kw:'武林广场音乐喷泉', tab:'fri' },
+    { start:'2026-12-26T08:30:00+08:00', end:'2026-12-26T11:05:00+08:00', label:'09:00', title:'浙江省科技馆（1F–2F）', sub:'周六 -2～5℃ 有薄冰 · 妈妈 08:00–22:00 上课答疑', kw:'浙江省科技馆', tab:'sat' },
+    { start:'2026-12-26T11:00:00+08:00', end:'2026-12-26T12:45:00+08:00', label:'11:00', title:'银泰 5F 新白鹿 / 复兴面王（均排 30–60m）', sub:'早到免排 · 外婆家国大也近', kw:'新白鹿 西湖文化广场', tab:'sat' },
+    { start:'2026-12-26T12:45:00+08:00', end:'2026-12-26T14:30:00+08:00', label:'12:45', title:'中国京杭大运河博物馆', sub:'16:00 停入 · 看大船模型+货船钻桥洞', kw:'中国京杭大运河博物馆', tab:'sat' },
+    { start:'2026-12-26T14:30:00+08:00', end:'2026-12-26T16:50:00+08:00', label:'14:30', title:'桥西伞/刀剪剑/扇馆 + 活态馆 + 小河直街', sub:'顺坐 3 元水上巴士 1 号线', kw:'杭州手工艺活态馆', tab:'sat' },
+    { start:'2026-12-26T16:50:00+08:00', end:'2026-12-26T18:30:00+08:00', label:'16:50', title:'早晚饭避峰（运河上街/江南驿/韵河楼/食为鲜）', sub:'17:00 刚开餐免大排', kw:'运河上街购物中心', tab:'sat' },
+    { start:'2026-12-26T18:30:00+08:00', end:'2026-12-26T21:00:00+08:00', label:'18:30', title:'运河灯光夜景 / 武林喷泉 19:30', sub:'20:30 回酒店等妈妈下课', kw:'拱宸桥', tab:'sat' },
+    { start:'2026-12-27T08:45:00+08:00', end:'2026-12-27T11:20:00+08:00', label:'09:00', title:'✅ 浙江自然博物院杭州馆（已约 09–12 点）', sub:'-3～8℃ 冰冻保暖 · 带户口本原件备用', kw:'浙江自然博物院杭州馆', tab:'sun' },
+    { start:'2026-12-27T11:15:00+08:00', end:'2026-12-27T12:45:00+08:00', label:'11:15', title:'西湖文化广场银泰 5F 新白鹿 / 复兴面王', sub:'趁早取号少排队', kw:'新白鹿 西湖文化广场', tab:'sun' },
+    { start:'2026-12-27T12:45:00+08:00', end:'2026-12-27T17:15:00+08:00', label:'12:45', title:'之江文化中心四馆连逛（周一全闭！）', sub:'图书馆免约/文学馆/非遗馆/浙博(16:30停入)', kw:'浙江图书馆之江馆', tab:'sun' },
+    { start:'2026-12-27T17:15:00+08:00', end:'2026-12-27T18:15:00+08:00', label:'17:30', title:'⚡ 老头儿油爆虾先取号 / 电话问等位', sub:'周末 18–20 点排 1–2h · 备选韵河楼/食为鲜', tab:'sun', urgent:true },
+    { start:'2026-12-27T18:15:00+08:00', end:'2026-12-27T21:00:00+08:00', label:'18:15', title:'全家大餐：老头儿油爆虾（胜利河店）', sub:'霞湾巷 272 号 · 饭后逛红灯笼+大兜路', kw:'老头儿油爆虾胜利河美食街店', tab:'sun' },
+    { start:'2026-12-28T08:15:00+08:00', end:'2026-12-28T12:30:00+08:00', label:'上午', title:'周一 A/B/C 三选一（0～10℃ 最暖）', sub:'A西溪 / B动物园+花港 / C桥西伞·刀剪剑馆', tab:'mon' },
+    { start:'2026-12-28T12:30:00+08:00', end:'2026-12-28T15:00:00+08:00', label:'13:30', title:'⚡ 硬节点：海外海出发去萧山 T3！', sub:'回程 SC4772 是 T3（不是 T4！）· 17:00 起飞', kw:'杭州萧山国际机场T3', tab:'mon', urgent:true },
+  ];
+
+  const HZ_WX_BY_DAY = {
+    '2026-12-25': '今日杭州：5～10℃ 多云转晴 · 北风大',
+    '2026-12-26': '今日杭州：-2～5℃ 晴到多云 · 有薄冰',
+    '2026-12-27': '今日杭州：-3～8℃ 晴到少云 · 早晨冰冻',
+    '2026-12-28': '今日杭州：0～10℃ 晴到多云 · 四天最暖',
+  };
+
+  let showPast = false;
+
+  function bjDateStr(ms){
+    const d = new Date(ms + 8 * 3600 * 1000);
+    return d.toISOString().slice(0, 10);
+  }
+  function bjClockStr(ms){
+    const d = new Date(ms + 8 * 3600 * 1000);
+    return d.toISOString().slice(5, 10).replace('-', '/') + ' ' + d.toISOString().slice(11, 16);
+  }
+  function etaText(ev, nowMs){
+    const s = Date.parse(ev.start), e = Date.parse(ev.end);
+    if (nowMs >= s && nowMs <= e) return '进行中';
+    const diffMin = Math.round((s - nowMs) / 60000);
+    if (diffMin <= 0) return '马上';
+    if (diffMin < 60) return diffMin + ' 分钟后';
+    if (diffMin < 24 * 60) return Math.round(diffMin / 60 * 10) / 10 + ' 小时后';
+    return bjDateStr(s).slice(5).replace('-', '/');
+  }
+
+  function applyTimeAware(nowOverrideMs){
+    const nowMs = nowOverrideMs || Date.now();
+    const today = bjDateStr(nowMs);
+    const arrivedMs = Date.parse('2026-12-25T09:30:00+08:00');
+    const isAfterFlight = nowMs >= arrivedMs;
+
+    const clk = document.getElementById('now-clock');
+    if (clk) clk.textContent = bjClockStr(nowMs);
+
+    // Hero outbound chip & Qingdao weather note
+    const chipOut = document.getElementById('chip-outbound');
+    const chipWx = document.getElementById('chip-today-wx');
+    const qdNote = document.getElementById('qd-depart-note');
+    if (chipOut) chipOut.classList.toggle('past-hidden', isAfterFlight && !showPast);
+    if (qdNote) qdNote.classList.toggle('past-hidden', isAfterFlight && !showPast);
+    if (chipWx && HZ_WX_BY_DAY[today]) {
+      chipWx.textContent = HZ_WX_BY_DAY[today];
+      chipWx.classList.remove('hidden');
+    }
+
+    // Overview day cards / tabs / weather / mom cells
+    document.querySelectorAll('[data-day]').forEach(el => {
+      const d = el.dataset.day;
+      const isPast = d < today;
+      const isToday = d === today;
+      el.classList.toggle('is-today', isToday);
+      el.classList.toggle('is-past', isPast);
+      // Hide past day cards on Overview / past wx cells / past mom cells unless showPast
+      if (el.classList.contains('day-card') || el.classList.contains('wx-cell') || el.classList.contains('mom-cell')) {
+        el.classList.toggle('past-hidden', isPast && !showPast);
+      }
+    });
+
+    // Day timeline items: collapse finished ones cleanly
+    ['p-fri', 'p-sat', 'p-sun'].forEach(pid => {
+      const sec = document.getElementById(pid);
+      if (!sec) return;
+      let pastCount = 0;
+      sec.querySelectorAll('.item[data-end]').forEach(it => {
+        const ended = nowMs > Date.parse(it.dataset.end);
+        if (ended) pastCount++;
+        it.classList.toggle('past-hidden', ended && !showPast);
+      });
+      let bar = sec.querySelector('.past-bar-auto');
+      if (pastCount > 0) {
+        if (!bar) {
+          bar = document.createElement('button');
+          bar.type = 'button';
+          bar.className = 'past-toggle past-bar-auto';
+          bar.addEventListener('click', () => {
+            showPast = !showPast;
+            applyTimeAware();
+          });
+          const tl = sec.querySelector('.tl');
+          if (tl) tl.insertBefore(bar, tl.firstChild);
+        }
+        bar.textContent = showPast ? ('▾ 隐藏已过的 ' + pastCount + ' 个行程') : ('▸ 已自动隐藏 ' + pastCount + ' 个已过行程（点开回看）');
+      } else if (bar) {
+        bar.remove();
+      }
+    });
+
+    // Render Now & Next Focus Card (upcoming 3-4 items)
+    const nowList = document.getElementById('now-list');
+    if (nowList) {
+      const upcoming = HZ_AGENDA.filter(ev => Date.parse(ev.end) >= nowMs);
+      const urgentLater = HZ_AGENDA.find(ev => ev.urgent && Date.parse(ev.start) > nowMs && !upcoming.slice(0, 3).includes(ev) && bjDateStr(Date.parse(ev.start)) === today);
+      const pick = upcoming.slice(0, 3);
+      if (urgentLater) pick.push(urgentLater);
+      nowList.innerHTML = '';
+      if (!pick.length) {
+        nowList.innerHTML = '<div class="now-row live"><div class="now-m"><strong>杭州 4 天行程已全部顺利结束</strong><span>祝回程平安！点「显示已过」可回看全程。</span></div></div>';
+      } else {
+        pick.forEach(ev => {
+          const isLive = nowMs >= Date.parse(ev.start) && nowMs <= Date.parse(ev.end);
+          const row = document.createElement('div');
+          row.className = 'now-row' + (ev.urgent ? ' urgent' : (isLive ? ' live' : ''));
+          const actionHtml = ev.kw
+            ? `<a class="btn nav" style="padding:5px 9px;font-size:11.5px;flex-shrink:0;" target="_blank" rel="noopener" data-bd-q="${encodeURIComponent(ev.kw)}" href="https://api.map.baidu.com/place/search?query=${encodeURIComponent(ev.kw)}&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">导航</a>`
+            : `<button class="btn" style="padding:5px 9px;font-size:11.5px;flex-shrink:0;" type="button" data-jump-now="${ev.tab}">查看</button>`;
+          row.innerHTML = `<span class="now-t">${ev.label}</span><div class="now-m"><strong>${ev.title}</strong><span>${ev.sub}</span></div><span class="now-eta">${etaText(ev, nowMs)}</span>${actionHtml}`;
+          const a = row.querySelector('a[data-bd-q]');
+          if (a) bindBaiduLink(a);
+          const jb = row.querySelector('[data-jump-now]');
+          if (jb) jb.addEventListener('click', () => go(jb.dataset.jumpNow));
+          nowList.appendChild(row);
+        });
+      }
+    }
+
+    const tp = document.getElementById('btn-toggle-past');
+    if (tp) tp.textContent = showPast ? '隐藏已过' : '显示已过';
+  }
+
+  const tpBtn = document.getElementById('btn-toggle-past');
+  if (tpBtn) tpBtn.addEventListener('click', () => { showPast = !showPast; applyTimeAware(); });
+  applyTimeAware();
+  setInterval(() => applyTimeAware(), 60000);
 })();
 </script>
 </body>

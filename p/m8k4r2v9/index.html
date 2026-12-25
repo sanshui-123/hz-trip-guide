@@ -688,7 +688,7 @@
       <span class="chip hidden" id="chip-today-wx">今日天气</span>
       <span class="chip hi">回程 12/28 17:00 SC4772 · T3 · 13:30 出发</span>
       <span class="chip">✅ 自然博物院杭州馆已约</span>
-      <span class="chip">同步：12/25 10:35</span>
+      <span class="chip">同步：12/25 10:40</span>
     </div>
     <div class="wx-tip">
       小提示：每个景点和餐厅都配了「百度导航」与「复制地址」。微信里打开时，点右上角 <strong>··· → 在浏览器打开</strong>，跳转导航最顺畅。
@@ -739,7 +739,7 @@
         <div class="loc-anchors" id="ov-anchors"></div>
         <div class="near-mini" id="ov-near-list"></div>
         <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="btn" id="btn-bd-nearby" href="https://api.map.baidu.com/place/search?query=%E6%9D%AD%E5%B8%AE%E8%8F%9C&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip" target="_blank" rel="noopener">用百度地图搜我身边餐厅 ↗</a>
+          <a class="btn" id="btn-bd-nearby" data-bd-nearby="1" href="https://api.map.baidu.com/place/search?query=%E6%9D%AD%E5%B8%AE%E8%8F%9C&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip" target="_blank" rel="noopener">用百度地图搜我身边餐厅 ↗</a>
         </div>
       </div>
       <div class="grid-2">
@@ -906,7 +906,7 @@
           <div class="c-tags"><span class="tag age">热门店晚间排 1–2h</span><span class="tag">多店备选</span></div>
           <p class="c-desc"><strong>新周记</strong>（沈塘桥/湖墅南路）饭点常排 1h+，尽量 <strong>17:00 前开餐或线上提前取号</strong>。备选：<strong>大兜路韵河楼 / 江南驿</strong>、<strong>食为鲜</strong>、<strong>运河上街天天见面</strong>（随到随吃）。</p>
           <div class="actions">
-            <a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E6%96%B0%E5%91%A8%E8%AE%B0%20%E6%B2%88%E5%A1%98%E6%A1%A5" data-bd-name="新周记(沈塘桥)" href="https://api.map.baidu.com/place/search?query=%E6%96%B0%E5%91%A8%E8%AE%B0%20%E6%B2%88%E5%A1%98%E6%A1%A5&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">新周记(沈塘桥) ↗</a> <a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E6%96%B0%E5%91%A8%E8%AE%B0%20%E6%B9%96%E5%A2%85%E5%8D%97%E8%B7%AF" data-bd-name="新周记(湖墅)" href="https://api.map.baidu.com/place/search?query=%E6%96%B0%E5%91%A8%E8%AE%B0%20%E6%B9%96%E5%A2%85%E5%8D%97%E8%B7%AF&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">新周记(湖墅) ↗</a> <a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E9%9F%B5%E6%B2%B3%E6%A5%BC%20%E5%A4%A7%E5%85%9C%E8%B7%AF" data-bd-name="韵河楼" href="https://api.map.baidu.com/place/search?query=%E9%9F%B5%E6%B2%B3%E6%A5%BC%20%E5%A4%A7%E5%85%9C%E8%B7%AF&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">韵河楼 ↗</a> <a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E6%B1%9F%E5%8D%97%E9%A9%BF%20%E5%A4%A7%E5%85%9C%E8%B7%AF142%E5%8F%B7" data-bd-name="江南驿" href="https://api.map.baidu.com/place/search?query=%E6%B1%9F%E5%8D%97%E9%A9%BF%20%E5%A4%A7%E5%85%9C%E8%B7%AF142%E5%8F%B7&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">江南驿 ↗</a> <a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E9%A3%9F%E4%B8%BA%E9%B2%9C%E9%85%92%E5%AE%B6" data-bd-name="食为鲜" href="https://api.map.baidu.com/place/search?query=%E9%A3%9F%E4%B8%BA%E9%B2%9C%E9%85%92%E5%AE%B6&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">食为鲜 ↗</a> <a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E8%BF%90%E6%B2%B3%E4%B8%8A%E8%A1%97%E8%B4%AD%E7%89%A9%E4%B8%AD%E5%BF%83" data-bd-name="运河上街" href="https://api.map.baidu.com/place/search?query=%E8%BF%90%E6%B2%B3%E4%B8%8A%E8%A1%97%E8%B4%AD%E7%89%A9%E4%B8%AD%E5%BF%83&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">运河上街 ↗</a> <a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E5%A4%96%E5%A9%86%E5%AE%B6%20%E5%9B%BD%E5%A4%A7%E5%9F%8E%E5%B8%82%E5%B9%BF%E5%9C%BA" data-bd-name="外婆家国大" href="https://api.map.baidu.com/place/search?query=%E5%A4%96%E5%A9%86%E5%AE%B6%20%E5%9B%BD%E5%A4%A7%E5%9F%8E%E5%B8%82%E5%B9%BF%E5%9C%BA&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">外婆家国大 ↗</a>
+            <a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E6%96%B0%E5%91%A8%E8%AE%B0%20%E6%B2%88%E5%A1%98%E6%A1%A5" data-bd-name="新周记(沈塘桥)" href="https://api.map.baidu.com/place/search?query=%E6%96%B0%E5%91%A8%E8%AE%B0%20%E6%B2%88%E5%A1%98%E6%A1%A5&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">新周记(沈塘桥) ↗</a> <a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E6%96%B0%E5%91%A8%E8%AE%B0%20%E6%B9%96%E5%A2%85%E5%8D%97%E8%B7%AF" data-bd-name="新周记(湖墅)" href="https://api.map.baidu.com/place/search?query=%E6%96%B0%E5%91%A8%E8%AE%B0%20%E6%B9%96%E5%A2%85%E5%8D%97%E8%B7%AF&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">新周记(湖墅) ↗</a> <a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E9%9F%B5%E6%B2%B3%E6%A5%BC%20%E5%A4%A7%E5%85%9C%E8%B7%AF" data-bd-name="韵河楼" href="https://api.map.baidu.com/place/search?query=%E9%9F%B5%E6%B2%B3%E6%A5%BC%20%E5%A4%A7%E5%85%9C%E8%B7%AF&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">韵河楼 ↗</a> <a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E6%B1%9F%E5%8D%97%E9%A9%BF%20%E5%A4%A7%E5%85%9C%E8%B7%AF142%E5%8F%B7" data-bd-name="江南驿" href="https://api.map.baidu.com/place/search?query=%E6%B1%9F%E5%8D%97%E9%A9%BF%20%E5%A4%A7%E5%85%9C%E8%B7%AF142%E5%8F%B7&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">江南驿 ↗</a> <a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E9%A3%9F%E4%B8%BA%E9%B2%9C%E9%85%92%E5%AE%B6" data-bd-name="食为鲜(清泰街)" href="https://api.map.baidu.com/place/search?query=%E9%A3%9F%E4%B8%BA%E9%B2%9C%E9%85%92%E5%AE%B6&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">食为鲜 ↗</a> <a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E8%BF%90%E6%B2%B3%E4%B8%8A%E8%A1%97%E8%B4%AD%E7%89%A9%E4%B8%AD%E5%BF%83" data-bd-name="运河上街" href="https://api.map.baidu.com/place/search?query=%E8%BF%90%E6%B2%B3%E4%B8%8A%E8%A1%97%E8%B4%AD%E7%89%A9%E4%B8%AD%E5%BF%83&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">运河上街 ↗</a> <a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E5%A4%96%E5%A9%86%E5%AE%B6%20%E5%9B%BD%E5%A4%A7%E5%9F%8E%E5%B8%82%E5%B9%BF%E5%9C%BA" data-bd-name="外婆家国大" href="https://api.map.baidu.com/place/search?query=%E5%A4%96%E5%A9%86%E5%AE%B6%20%E5%9B%BD%E5%A4%A7%E5%9F%8E%E5%B8%82%E5%B9%BF%E5%9C%BA&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">外婆家国大 ↗</a>
           </div>
         </div></div>
 
@@ -970,10 +970,10 @@
         </div></div>
 
         <div class="item" data-end="2026-12-26T18:30:00+08:00"><div class="time">16:50</div><div class="card">
-          <div class="c-head"><span class="badge b-amber">早晚饭避峰</span><span class="c-title">大兜路 / 运河上街 / 湖墅南路（5 家任选）</span><span class="c-meta">17:00 前到少排</span></div>
+          <div class="c-head"><span class="badge b-amber">早晚饭避峰</span><span class="c-title">大兜路 / 运河上街 / 拱墅周边（5 家任选）</span><span class="c-meta">17:00 前到少排</span></div>
           <p class="c-desc"><strong>韵河楼（大兜路）</strong>空间大气少排；<strong>江南驿（大兜路 142 号）</strong>17:00 刚开餐免大排；<strong>运河上街（天天见面/商场正餐）</strong>随到随吃母婴室齐；想吃社区小馆选<strong>食为鲜</strong>（桌少早到）。</p>
           <div class="actions">
-            <a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E9%9F%B5%E6%B2%B3%E6%A5%BC%20%E5%A4%A7%E5%85%9C%E8%B7%AF" data-bd-name="韵河楼" href="https://api.map.baidu.com/place/search?query=%E9%9F%B5%E6%B2%B3%E6%A5%BC%20%E5%A4%A7%E5%85%9C%E8%B7%AF&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">韵河楼 ↗</a> <a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E6%B1%9F%E5%8D%97%E9%A9%BF%20%E5%A4%A7%E5%85%9C%E8%B7%AF142%E5%8F%B7" data-bd-name="江南驿" href="https://api.map.baidu.com/place/search?query=%E6%B1%9F%E5%8D%97%E9%A9%BF%20%E5%A4%A7%E5%85%9C%E8%B7%AF142%E5%8F%B7&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">江南驿 ↗</a> <a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E8%BF%90%E6%B2%B3%E4%B8%8A%E8%A1%97%E8%B4%AD%E7%89%A9%E4%B8%AD%E5%BF%83" data-bd-name="运河上街" href="https://api.map.baidu.com/place/search?query=%E8%BF%90%E6%B2%B3%E4%B8%8A%E8%A1%97%E8%B4%AD%E7%89%A9%E4%B8%AD%E5%BF%83&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">运河上街 ↗</a> <a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E9%A3%9F%E4%B8%BA%E9%B2%9C%E9%85%92%E5%AE%B6" data-bd-name="食为鲜" href="https://api.map.baidu.com/place/search?query=%E9%A3%9F%E4%B8%BA%E9%B2%9C%E9%85%92%E5%AE%B6&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">食为鲜 ↗</a> <a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E6%96%B0%E5%91%A8%E8%AE%B0%20%E6%B2%88%E5%A1%98%E6%A1%A5" data-bd-name="新周记" href="https://api.map.baidu.com/place/search?query=%E6%96%B0%E5%91%A8%E8%AE%B0%20%E6%B2%88%E5%A1%98%E6%A1%A5&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">新周记 ↗</a>
+            <a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E9%9F%B5%E6%B2%B3%E6%A5%BC%20%E5%A4%A7%E5%85%9C%E8%B7%AF" data-bd-name="韵河楼" href="https://api.map.baidu.com/place/search?query=%E9%9F%B5%E6%B2%B3%E6%A5%BC%20%E5%A4%A7%E5%85%9C%E8%B7%AF&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">韵河楼 ↗</a> <a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E6%B1%9F%E5%8D%97%E9%A9%BF%20%E5%A4%A7%E5%85%9C%E8%B7%AF142%E5%8F%B7" data-bd-name="江南驿" href="https://api.map.baidu.com/place/search?query=%E6%B1%9F%E5%8D%97%E9%A9%BF%20%E5%A4%A7%E5%85%9C%E8%B7%AF142%E5%8F%B7&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">江南驿 ↗</a> <a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E8%BF%90%E6%B2%B3%E4%B8%8A%E8%A1%97%E8%B4%AD%E7%89%A9%E4%B8%AD%E5%BF%83" data-bd-name="运河上街" href="https://api.map.baidu.com/place/search?query=%E8%BF%90%E6%B2%B3%E4%B8%8A%E8%A1%97%E8%B4%AD%E7%89%A9%E4%B8%AD%E5%BF%83&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">运河上街 ↗</a> <a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E9%A3%9F%E4%B8%BA%E9%B2%9C%E9%85%92%E5%AE%B6" data-bd-name="食为鲜(清泰街)" href="https://api.map.baidu.com/place/search?query=%E9%A3%9F%E4%B8%BA%E9%B2%9C%E9%85%92%E5%AE%B6&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">食为鲜 ↗</a> <a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E6%96%B0%E5%91%A8%E8%AE%B0%20%E6%B2%88%E5%A1%98%E6%A1%A5" data-bd-name="新周记" href="https://api.map.baidu.com/place/search?query=%E6%96%B0%E5%91%A8%E8%AE%B0%20%E6%B2%88%E5%A1%98%E6%A1%A5&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">新周记 ↗</a>
           </div>
         </div></div>
 
@@ -994,7 +994,7 @@
         <div class="banner-s">妈妈 09–12 / 14–18 上课 · 今晚续住海外海 · 晴到少云 -3～8℃（早晨冰冻）</div>
       </div>
       <div class="tl">
-        <div class="item" data-end="2026-12-27T11:15:00+08:00"><div class="time">09:30</div><div class="card hi">
+        <div class="item" data-end="2026-12-27T11:15:00+08:00"><div class="time">09:00</div><div class="card hi">
           <div class="c-head"><span class="badge b-blue">爸单飞</span><span class="c-title">浙江自然博物院杭州馆（西湖文化广场 6 号）</span><span class="c-meta">车程 5–10 min</span></div>
           <div class="c-tags"><span class="tag age">2岁半动物世界观</span><span class="tag">免费借童车</span><span class="tag">三楼母婴室</span><span class="tag">周一闭</span></div>
           <p class="c-desc"><strong>从下往上逛</strong>：1F 生命长墙/灰鲸骨架 → 2F 马门溪龙/北极熊（怕大骨架绕开）→ 3F 珍稀动物生态。</p>
@@ -1266,11 +1266,6 @@
           <div class="dish-row"><span class="dish-lbl">2岁半</span><span class="dish kid">蛋黄鸡翅</span><span class="dish kid">闷骚南瓜</span></div>
           <p class="fc-note">两家门店都贴上了，挑离你近的那家直达！</p>
           <div class="actions"><a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E5%BC%84%E5%A0%82%E9%87%8C%20%E6%B9%96%E6%BB%A8%E9%93%B6%E6%B3%B0in77" data-bd-name="in77店" href="https://api.map.baidu.com/place/search?query=%E5%BC%84%E5%A0%82%E9%87%8C%20%E6%B9%96%E6%BB%A8%E9%93%B6%E6%B3%B0in77&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">in77店 ↗</a> <a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E5%BC%84%E5%A0%82%E9%87%8C%20%E6%AD%A6%E6%9E%97%E9%93%B6%E6%B3%B0" data-bd-name="武林店" href="https://api.map.baidu.com/place/search?query=%E5%BC%84%E5%A0%82%E9%87%8C%20%E6%AD%A6%E6%9E%97%E9%93%B6%E6%B3%B0&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">武林店 ↗</a></div>
-        </div><span class="badge b-amber">线上先取号</span></div>
-          <div class="dish-row"><span class="dish-lbl">特色招牌</span><span class="dish">绿茶烤鸡/葱香烤肉</span><span class="dish">弄堂里卤鸡爪</span><span class="dish">梭子蟹炒年糕</span></div>
-          <div class="dish-row"><span class="dish-lbl">2岁半</span><span class="dish kid">面包诱惑</span><span class="dish kid">粉丝裹虾</span><span class="dish kid">糖煎麻糍</span></div>
-          <p class="fc-note">新白鹿 ¥50–70 / 绿茶 ¥60–80 / 弄堂里 ¥60–90；11:00 开门即进或提前 1h 手机远程取号。</p>
-          <div class="actions"><a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E6%96%B0%E7%99%BD%E9%B9%BF%20in77%20C%E5%8C%BA" href="https://api.map.baidu.com/place/search?query=%E6%96%B0%E7%99%BD%E9%B9%BF%20in77%20C%E5%8C%BA&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">导航in77 ↗</a></div>
         </div>
 
         <div class="food-card" data-area="wulin">
@@ -1278,7 +1273,7 @@
           <div class="dish-row"><span class="dish-lbl">特色招牌</span><span class="dish">鲜肉小笼</span><span class="dish">猫耳朵</span><span class="dish">定胜糕</span><span class="dish">条头糕</span><span class="dish">素烧鹅</span></div>
           <div class="dish-row"><span class="dish-lbl">2岁半</span><span class="dish kid">虾仁小馄饨</span><span class="dish kid">龙井虾仁</span></div>
           <p class="fc-note">一楼外卖窗口 07:30 开，拿了边走边吃不耽误行程；现烤鲜肉榨菜月饼周一买带回青岛。</p>
-          <div class="actions"><a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E7%9F%A5%E5%91%B3%E8%A7%82%E6%B9%96%E6%BB%A8%E6%80%BB%E5%BA%97" href="https://api.map.baidu.com/place/search?query=%E7%9F%A5%E5%91%B3%E8%A7%82%E6%B9%96%E6%BB%A8%E6%80%BB%E5%BA%97&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">导航知味观 ↗</a></div>
+          <div class="actions"><a class="btn nav" target="_blank" rel="noopener" data-bd-q="%E7%9F%A5%E5%91%B3%E8%A7%82%20%E4%BB%81%E5%92%8C%E8%B7%AF83%E5%8F%B7" href="https://api.map.baidu.com/place/search?query=%E7%9F%A5%E5%91%B3%E8%A7%82%20%E4%BB%81%E5%92%8C%E8%B7%AF83%E5%8F%B7&region=%E6%9D%AD%E5%B7%9E&output=html&src=webapp.hz.trip">导航知味观 ↗</a></div>
         </div>
 
         <div class="food-card" data-area="monline">
@@ -1547,7 +1542,7 @@
   </main>
 
   <footer class="foot">
-    <span>最后同步：2026-12-25 10:35 · 车程按上塘路 333 号海外海估算 · 排队时间与人均为常规参考，以门店实时为准。</span>
+    <span>最后同步：2026-12-25 10:40 · 车程按上塘路 333 号海外海估算 · 排队时间与人均为常规参考，以门店实时为准。</span>
     <span>彩蛋备选：烂苹果乐园《WA!恐龙》 / 湘湖长乔极地海洋公园</span>
   </footer>
 </div>
@@ -1589,14 +1584,6 @@
   document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => go(b.dataset.jump)));
 
   document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copyText(b.dataset.copy)));
-
-  document.querySelectorAll('[data-sat]').forEach(b => b.addEventListener('click', () => {
-    const zj = document.getElementById('sat-zjlib'), cn = document.getElementById('sat-canal');
-    if (!zj || !cn) return;
-    document.querySelectorAll('[data-sat]').forEach(x => x.classList.toggle('active', x === b));
-    zj.classList.toggle('hidden', b.dataset.sat !== 'zjlib');
-    cn.classList.toggle('hidden', b.dataset.sat !== 'canal');
-  }));
 
   document.querySelectorAll('[data-mon]').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('[data-mon]').forEach(x => x.classList.toggle('active', x === b));
